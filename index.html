@@ -253,21 +253,32 @@
   .bw-door .bw-chevron{color:#c69bff;font-size:20px;margin-left:auto}
   .bw-resume{width:100%;margin-top:12px;min-height:44px;border-color:#b27aff50;color:#d9b8ff;border-radius:12px;font-size:13px}
   #app:not([data-bw-screen="editor"]) .layout,
-  #app:not([data-bw-screen="picker"]) #bwPicker,
   #app:not([data-bw-screen="results"]) #bwResults,
   #app:not([data-bw-screen="loading"]) #bwLoading,
   #app:not([data-bw-screen="error"]) #bwError{display:none}
-  .bw-pick-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-  .bw-pick-head .btn{min-height:44px;font-size:12px;padding:9px 12px;border-radius:12px;color:#cbbcda}
-  .bw-pick-title{font-size:28px;line-height:1.18;letter-spacing:-.8px;margin:0 0 7px;outline:none}
-  .bw-pick-hint{font-size:13px;color:#b8a9c9;line-height:1.5;margin:0 0 19px}
-  #bwPicker .bw-layer-option{min-height:56px;border-color:#a56cff25;background:linear-gradient(145deg,#181023,#0d0a13)}
-  #bwPickerPaid .bw-layer-option{border-color:#a56cff36;background:linear-gradient(145deg,#241433,#110a1c)}
-  #bwPicker .bw-layer-option:active{transform:scale(.99)}
-  .bw-pick-status{font-size:11px;color:#c0a9e4;font-weight:650}
+  .bw-pick-status{font-size:12px;color:#b9e7cb;font-weight:650}
+  .bw-layer-nav{position:sticky;top:0;z-index:12;margin:0 -2px 14px;padding:9px 2px 12px;background:linear-gradient(180deg,#08060dfc,#0c0913f5);border-bottom:1px solid #ffffff0d;backdrop-filter:blur(12px);border-radius:0 0 14px 14px}
+  .bw-tile-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .bw-layer-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:73px;padding:9px 3px;color:#e9def5;border:1px solid #a56cff28;border-radius:14px;background:linear-gradient(150deg,#21152f,#140e20);cursor:pointer;font:inherit;transition:background .15s,border-color .15s}
+  .bw-layer-tile[aria-pressed="true"]{border-color:#ba93ff9c;background:linear-gradient(135deg,#50317a,#35224f);box-shadow:0 0 13px #9c63ff1f}
+  .bw-tile-symbol{font-size:22px;line-height:1;color:#d4b3fa}
+  .bw-tile-label{font-size:clamp(10px,3.05vw,13px);font-weight:650;text-align:center;line-height:1.2;overflow-wrap:anywhere}
+  .bw-premium-toggle{width:100%;min-height:47px;display:flex;align-items:center;gap:8px;padding:9px 12px;margin-top:8px;border:1px solid #b27aff36;border-radius:13px;background:linear-gradient(120deg,#2e1b44,#1b112b);color:#e8d1ff;text-align:left;cursor:pointer;font:inherit}
+  .bw-premium-toggle strong{font-size:13px}
+  .bw-premium-symbol{font-size:18px;color:#dab8ff}
+  .bw-premium-toggle small{margin-left:auto;color:#b8a1d4;font-size:11px;white-space:nowrap}
+  #bwPremiumChevron{font-size:16px}
+  .bw-paid-grid{margin-top:7px}
+  .bw-paid-grid .bw-layer-tile{min-height:62px;background:linear-gradient(150deg,#29183b,#1b1029)}
+  .bw-paid-grid .bw-layer-tile[aria-pressed="true"]{background:linear-gradient(135deg,#50317a,#35224f)}
+  .bw-layer-tile:focus-visible,.bw-premium-toggle:focus-visible{outline:2px solid #c49aff;outline-offset:2px}
+  .bw-choose-card{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:196px!important;text-align:center;gap:10px}
+  .bw-choose-card h2{font-size:19px;margin:0;color:#eee4f8}
+  .bw-choose-card p{font-size:13px;color:#b3a5c2;margin:0;line-height:1.5}
+  .bw-choose-symbol{font-size:30px;line-height:1;color:#c99aff}
+  .bw-result-title:focus,.bw-choose-card:focus{outline:none}
   .bw-nav .bw-nav-center{width:auto;height:auto;min-height:49px;padding:7px 12px;flex:1;border-radius:14px;font-size:12px;background:#160e25;line-height:1.3}
   .bw-nav-center .bw-change-label{font-size:11px;color:#d8b5ff;display:block;margin-top:4px}
-  .bw-result-title:focus{outline:none}
   .bw-loading,.bw-error{min-height:calc(100svh - 185px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:17px;padding:30px 16px;text-align:center}
   .bw-loading h2,.bw-error h2{font-size:22px;letter-spacing:-.5px;margin:0;font-weight:700}
   .bw-loading p,.bw-error p{margin:0;max-width:280px;color:#b0a6be;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
@@ -281,38 +292,22 @@
   #bwResults{min-width:0}
   .bw-result-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:19px}
   .bw-result-top .btn{min-height:44px;border-radius:12px;font-size:12px;padding:9px 12px;color:#cbbcda}
-  .bw-result-top #bwLayerMenu{color:#e2c5ff;background:#b27aff12;border-color:#b27aff35}
   .bw-result-label{font-size:11px;color:#bba2db;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;margin:0 0 8px}
-  .bw-result-title{font-size:28px;line-height:1.16;letter-spacing:-.8px;font-weight:750;margin:0 0 20px;overflow-wrap:anywhere}
-  .bw-card{min-height:260px;padding:20px 17px;border:1px solid #a56cff29;border-radius:22px;background:linear-gradient(145deg,#181023,#0d0a13);box-shadow:0 16px 45px #0006;touch-action:pan-y}
+  .bw-result-title{font-size:23px;line-height:1.2;letter-spacing:-.55px;font-weight:750;margin:0 0 14px;overflow-wrap:anywhere}
+  .bw-card{min-height:190px;padding:20px 17px;border:1px solid #a56cff29;border-radius:22px;background:linear-gradient(145deg,#181023,#0d0a13);box-shadow:0 16px 45px #0006;touch-action:pan-y}
   .bw-card-text{font-size:15px;line-height:1.75;color:#e5ddee;white-space:pre-wrap;overflow-wrap:anywhere}
-  .bw-card-state{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;min-height:220px;text-align:center;color:#c8b8dc;font-size:14px;line-height:1.6}
+  .bw-card-state{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;min-height:155px;text-align:center;color:#c8b8dc;font-size:14px;line-height:1.6}
   .bw-card-state .bw-pulse{width:62px;height:62px;border-radius:19px}
   .bw-card-state .bw-pulse img{border-radius:13px}
   .bw-card-state .btn{min-height:44px;border-radius:12px;font-size:13px}
-  .bw-result-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:15px}
+  .bw-result-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:15px}
   .bw-result-actions .btn{font-size:12px;min-height:44px;padding:10px 13px;border-radius:11px;color:#c6b5d9}
-  .bw-result-actions #bwResultDeep{color:#d8acff;border-color:#a56cff35}
   .bw-nav{position:sticky;bottom:0;z-index:11;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px -2px 0;padding:12px 2px max(12px,env(safe-area-inset-bottom));background:linear-gradient(180deg,#05040af0,#05040a);border-top:1px solid #ffffff15;backdrop-filter:blur(12px)}
   .bw-nav button{width:49px;height:49px;border-radius:15px;border:1px solid #b27aff32;background:#160e25;color:#f0dfff;font-size:21px;cursor:pointer}
   .bw-nav button:disabled{opacity:.4}
   .bw-nav-center{text-align:center;flex:1;min-width:0}
   .bw-nav-center strong{display:block;font-size:13px;font-weight:600;color:#e1caee}
-  .bw-dots{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px}
-  .bw-dots span{width:6px;height:6px;border-radius:99px;background:#554461}
-  .bw-dots .current{width:20px;background:#c49aff}
-  #bwLayerDialog{position:fixed;inset:auto 0 0;margin:0 auto;width:100%;max-width:480px;max-height:85vh;max-height:85dvh;padding:18px 16px max(20px,env(safe-area-inset-bottom));background:#130e1d;color:#f3ebff;border:1px solid #b27aff40;border-radius:24px 24px 0 0;overflow:auto;overscroll-behavior:contain}
-  #bwLayerDialog::backdrop{background:#030208c9;backdrop-filter:blur(5px)}
-  .bw-sheet-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}
-  .bw-sheet-title h2{font-size:20px;margin:0;letter-spacing:-.4px}
-  .bw-sheet-title button{min-height:44px;padding:9px 14px;font-size:12px;border-radius:12px}
-  .bw-sheet-section{color:#a99ab9;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin:15px 0 8px}
-  .bw-layer-option{display:flex;align-items:center;text-align:left;width:100%;gap:10px;min-height:53px;padding:10px 12px;margin:5px 0;border:1px solid #ffffff12;border-radius:13px;background:#ffffff04;color:#e6dded;cursor:pointer;font:inherit}
-  .bw-layer-option>span:first-child{display:grid;place-items:center;width:29px;font-size:17px}
-  .bw-layer-option>strong{flex:1;font-size:13px;font-weight:600}
-  .bw-layer-option>small{font-size:10px;color:#b8a1d4}
-  .bw-layer-option[aria-current="true"]{border-color:#b27aff66;background:#b27aff15}
-  .bw-layer-option:focus-visible,.bw-nav button:focus-visible,.bw-door:focus-visible{outline:2px solid #c49aff;outline-offset:2px}
+  .bw-nav button:focus-visible,.bw-door:focus-visible{outline:2px solid #c49aff;outline-offset:2px}
   #authScreen:not(.hidden)~#app{display:none}
   .auth{min-height:calc(100svh - 18px)}
   .auth-box{padding:24px 18px}
@@ -327,10 +322,9 @@
   .modal-status{font-size:12px;line-height:1.4}
   .toast{font-size:12px;bottom:max(18px,env(safe-area-inset-bottom));padding:11px 14px}
   #app>.bw-disclaimer{margin:19px 0 8px!important;font-size:11px!important;line-height:1.5;color:#94899f!important}
-  @media(max-width:350px){body{padding-left:12px;padding-right:12px}.brand p{font-size:9px}.brand h1{font-size:15px}.brand .eye{width:34px;height:34px;flex-basis:34px}.actions .btn{padding:8px;font-size:10px}.bw-result-title{font-size:25px}.bw-card{padding:16px 14px}}
+  @media(max-width:350px){body{padding-left:12px;padding-right:12px}.brand p{font-size:9px}.brand h1{font-size:15px}.brand .eye{width:34px;height:34px;flex-basis:34px}.actions .btn{padding:8px;font-size:10px}.bw-result-title{font-size:21px}.bw-card{padding:16px 14px}}
 }
 @media(prefers-reduced-motion:reduce){.bw-pulse,.bw-progress::before{animation:none!important}}
-#bwLayerDialog:not([open]){display:none}
 </style>
 </head>
 <body>
@@ -369,7 +363,7 @@
 <div class="chips core-chips">
 <button class="chip" data-key="surface">◌ Surface Behaviour</button>
 <button class="chip" data-key="inside">🧠 Inside Psychology</button>
-<button class="chip" data-key="next">🪞 Next Move</button>
+<button class="chip" data-key="emotionalDynamics">🌿 Emotional Dynamics</button>
 </div>
 <button id="veilChip" class="chip deep-status locked" data-key="veil">✦ Deep Sight <span class="status-text">Unlock</span></button>
 </div>
@@ -377,7 +371,7 @@
 <div class="premium-head"><div><span class="premium-crown">✦</span><div><strong>Premium Features</strong><span>Deeper layers • advanced clarity</span></div></div><em id="premiumBadge">Premium Active</em></div>
 <div id="paidChips" class="premium-chips">
 <button class="chip premium-chip" data-key="hiddenReality">🌑 Hidden Reality</button>
-<button class="chip premium-chip" data-key="emotionalDynamics">🌿 Emotional Dynamics</button>
+<button class="chip premium-chip" data-key="next">🪞 Next Move</button>
 <button class="chip premium-chip" data-key="responseArchitecture">🪞 Response Architecture</button>
 </div>
 </div>
@@ -403,45 +397,51 @@
   <button id="bwErrorEdit" class="btn primary" type="button">Return to message</button>
   <button id="bwErrorDeep" class="btn hidden" type="button">Explore Deep Sight</button>
 </section>
-<section id="bwPicker" class="bw-mobile" aria-labelledby="bwPickTitle">
-  <div class="bw-pick-head"><button id="bwPickerBack" class="btn" type="button">← Message</button><span class="bw-pick-status">Analysis ready ✓</span></div>
-  <h2 id="bwPickTitle" class="bw-pick-title" tabindex="-1">Choose a layer.</h2>
-  <p class="bw-pick-hint">Select what you want to explore. You can switch layers anytime.</p>
-  <div class="bw-sheet-section">Core · Free</div>
-  <div id="bwPickerCore"></div>
-  <div class="bw-sheet-section">Deep Sight · Premium</div>
-  <div id="bwPickerPaid"></div>
+<section id="bwResults" class="bw-mobile" aria-label="Analysis dashboard">
+  <div class="bw-result-top"><button id="bwBack" class="btn" type="button">← Message</button><span class="bw-pick-status">Decoded ✓</span></div>
+  <div id="bwLayerNav" class="bw-layer-nav" aria-label="Choose a layer">
+    <div id="bwCoreOptions" class="bw-tile-grid" role="group" aria-label="Free layers"></div>
+    <button id="bwPremiumToggle" class="bw-premium-toggle" type="button" aria-expanded="false" aria-controls="bwPaidOptions">
+      <span class="bw-premium-symbol" aria-hidden="true">✦</span><strong>Deep Sight</strong><small id="bwPremiumStatus">Premium</small><span id="bwPremiumChevron" aria-hidden="true">⌄</span>
+    </button>
+    <div id="bwPaidOptions" class="bw-tile-grid bw-paid-grid hidden" role="group" aria-label="Premium layers"></div>
+  </div>
+  <div id="bwChoosePrompt" class="bw-card bw-choose-card" tabindex="-1">
+    <span aria-hidden="true" class="bw-choose-symbol">◫</span>
+    <h2>Choose a layer</h2>
+    <p>Tap a layer above to reveal its insight.</p>
+  </div>
+  <section id="bwSelectedPanel" class="hidden" aria-label="Selected analysis">
+    <div id="bwResultLabel" class="bw-result-label"></div>
+    <h2 id="bwResultTitle" class="bw-result-title" tabindex="-1"></h2>
+    <article id="bwCard" class="bw-card" aria-labelledby="bwResultTitle">
+      <div id="bwCardText" class="bw-card-text"></div>
+      <div id="bwCardState" class="bw-card-state hidden" role="status">
+        <div id="bwCardPulse" class="bw-pulse"><img src="sylven_eye3.png" alt=""></div>
+        <div id="bwCardStatus"></div>
+        <button id="bwCardRetry" class="btn primary hidden" type="button">Try again</button>
+      </div>
+      <div id="bwLockedCard" class="bw-card-state hidden">
+        <span aria-hidden="true" class="bw-choose-symbol">🔒</span>
+        <strong>Unlock with Deep Sight</strong>
+        <span>₹99 / month</span>
+        <button id="bwUnlockLayer" class="btn primary" type="button">Unlock Deep Sight</button>
+      </div>
+      <div id="bwResultActions" class="bw-result-actions">
+        <button id="bwCopyResult" class="btn" type="button">Copy insight</button>
+      </div>
+    </article>
+    <nav id="bwNavBar" class="bw-nav" aria-label="Navigate analysis layers">
+      <button id="bwPrev" type="button" aria-label="Previous layer">←</button>
+      <button id="bwNavMenu" class="bw-nav-center" type="button" aria-label="Choose another layer"><strong id="bwCount" aria-live="polite"></strong><span class="bw-change-label">Change layer</span></button>
+      <button id="bwNext" type="button" aria-label="Next layer">→</button>
+    </nav>
+  </section>
 </section>
-<section id="bwResults" class="bw-mobile" aria-label="Analysis results">
-  <div class="bw-result-top"><button id="bwBack" class="btn" type="button">← Message</button><button id="bwLayerMenu" class="btn" type="button" aria-haspopup="dialog">☷ Change layer</button></div>
-  <div id="bwResultLabel" class="bw-result-label">Core layer</div>
-  <h2 id="bwResultTitle" class="bw-result-title" tabindex="-1">Surface Behaviour</h2>
-  <article id="bwCard" class="bw-card" aria-labelledby="bwResultTitle">
-    <div id="bwCardText" class="bw-card-text"></div>
-    <div id="bwCardState" class="bw-card-state hidden" role="status">
-      <div id="bwCardPulse" class="bw-pulse"><img src="sylven_eye3.png" alt=""></div>
-      <div id="bwCardStatus"></div>
-      <button id="bwCardRetry" class="btn primary hidden" type="button">Try again</button>
-    </div>
-  </article>
-  <div class="bw-result-actions"><button id="bwCopyResult" class="btn" type="button">Copy layer</button><button id="bwResultDeep" class="btn" type="button">✦ Deep Sight</button></div>
-  <nav class="bw-nav" aria-label="Navigate analysis layers">
-    <button id="bwPrev" type="button" aria-label="Previous layer">←</button>
-    <button id="bwNavMenu" class="bw-nav-center" type="button" aria-haspopup="dialog" aria-label="Change analysis layer"><strong id="bwCount" aria-live="polite"></strong><span class="bw-change-label">Change layer</span><span id="bwDots" class="bw-dots" aria-hidden="true"></span></button>
-    <button id="bwNext" type="button" aria-label="Next layer">→</button>
-  </nav>
-</section>
-<dialog id="bwLayerDialog" class="bw-mobile" aria-labelledby="bwSheetTitle">
-  <div class="bw-sheet-title"><h2 id="bwSheetTitle">All layers</h2><button id="bwCloseMenu" class="btn" type="button">Done</button></div>
-  <div class="bw-sheet-section">Core · Free</div>
-  <div id="bwCoreOptions"></div>
-  <div class="bw-sheet-section">Deep Sight · Premium</div>
-  <div id="bwPaidOptions"></div>
-</dialog>
 <div class="bw-disclaimer" style="text-align:center;color:#666b74;font-size:10px;margin:20px">BehindWords is an interpretation tool for reflection — not a literal window into another person's mind.</div>
 </main>
 
-<div id="veilModal" class="modal"><div class="modal-box"><div class="modal-symbol">✦</div><h2>The Veil</h2><p>The first glimpse shows what is visible. Deeper layers explore what may sit beneath the words, with more context and psychological detail.</p><ul><li>🌑 Hidden Reality</li><li>🌿 Emotional Dynamics</li><li>🪞 Response Architecture</li></ul><div class="modal-actions"><button id="closeVeil" class="btn">Stay here</button><button id="deepBtn" class="btn primary">Unlock Deep Sight</button></div><div id="deepStatus" class="modal-status">Deep Sight • ₹99 / month • secure Razorpay checkout</div></div></div>
+<div id="veilModal" class="modal"><div class="modal-box"><div class="modal-symbol">✦</div><h2>The Veil</h2><p>The first glimpse shows what is visible. Deeper layers explore what may sit beneath the words, with more context and psychological detail.</p><ul><li>🌑 Hidden Reality</li><li>🪞 Next Move</li><li>🪞 Response Architecture</li></ul><div class="modal-actions"><button id="closeVeil" class="btn">Stay here</button><button id="deepBtn" class="btn primary">Unlock Deep Sight</button></div><div id="deepStatus" class="modal-status">Deep Sight • ₹99 / month • secure Razorpay checkout</div></div></div>
 <div id="toast" class="toast"></div>
 
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
@@ -455,7 +455,7 @@ const BACKEND_URL="https://behindwords-backend.vercel.app";
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 
 const $=id=>document.getElementById(id);
-let mode="login",analysis={surface:"",inside:"",next:""},deep={},deepPromise=null,cards=[],dragX=0,dragging=false,premium=false;
+let mode="login",analysis={surface:"",inside:"",emotionalDynamics:""},deep={},deepPromise=null,cards=[],dragX=0,dragging=false,premium=false;
 
 function esc(s){return String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function toast(s){$("toast").textContent=s;$("toast").classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>$("toast").classList.remove("show"),2200)}
@@ -477,9 +477,11 @@ function applyPremiumUI(){const paid=$("paidChips"),veil=$("veilChip"),section=$
 
 const headings={surface:["🌙","SURFACE BEHAVIOUR"],inside:["🧠","INSIDE PSYCHOLOGY"],next:["🪞","NEXT MOVE"],hiddenReality:["🌑","HIDDEN REALITY"],emotionalDynamics:["🌿","EMOTIONAL DYNAMICS"],patternLens:["👁","PATTERN LENS"],unsaidTension:["🕯","UNSAID TENSION"],responseArchitecture:["🪞","RESPONSE ARCHITECTURE"],deepSight:["✨","DEEP SIGHT"]};
 function norm(x){return String(x).replace(/^\s*#+\s*/,"").replace(/^\s*\d+[.)]\s*/,"").replace(/\*\*/g,"").replace(/[^\p{L}\p{N}\s]/gu,"").replace(/\s+/g," ").trim().toUpperCase()}
-function parse(raw,map){const out={};let key=null;String(raw||"").replace(/\r/g,"").split("\n").forEach(line=>{const n=norm(line);if(map[n]){key=map[n];out[key]=out[key]||""}else if(key)out[key]+=(out[key]?"\n":"")+line});Object.keys(out).forEach(k=>out[k]=out[k].replace(/^\s*[-•]\s+/gm,"").trim());return out}
-const freeMap={"SURFACE BEHAVIOUR":"surface","SURFACE":"surface","INSIDE PSYCHOLOGY":"inside","DEEPER LAYER":"hidden","HIDDEN REALITY":"hidden","NEXT MOVE":"next","THE INTERESTING PART":"interesting"};
-const deepMap={"HIDDEN REALITY":"hiddenReality","EMOTIONAL DYNAMICS":"emotionalDynamics","PATTERN LENS":"patternLens","UNSAID TENSION":"unsaidTension","RESPONSE ARCHITECTURE":"responseArchitecture","DEEP SIGHT":"deepSight"};
+function parse(raw,map){const out={};let key=null;String(raw||"").replace(/\r/g,"").split("\n").forEach(line=>{const n=norm(line);if(map[n]){key=map[n];out[key]=out[key]||""}else if(layerBoundaries.has(n)){key=null}else if(key)out[key]+=(out[key]?"\n":"")+line});Object.keys(out).forEach(k=>out[k]=out[k].replace(/^\s*[-•]\s+/gm,"").trim());return out}
+const freeMap={"SURFACE BEHAVIOUR":"surface","SURFACE":"surface","INSIDE PSYCHOLOGY":"inside","EMOTIONAL DYNAMICS":"emotionalDynamics"};
+// Boundary headings are recognized even when they are not entitled, so they cannot be appended to a free result.
+const layerBoundaries=new Set(["SURFACE BEHAVIOUR","SURFACE","INSIDE PSYCHOLOGY","EMOTIONAL DYNAMICS","HIDDEN REALITY","NEXT MOVE","RESPONSE ARCHITECTURE","DEEPER LAYER","THE INTERESTING PART","PATTERN LENS","UNSAID TENSION","DEEP SIGHT"]);
+const deepMap={"HIDDEN REALITY":"hiddenReality","NEXT MOVE":"next","PATTERN LENS":"patternLens","UNSAID TENSION":"unsaidTension","RESPONSE ARCHITECTURE":"responseArchitecture","DEEP SIGHT":"deepSight"};
 
 function render(){const stack=$("stack");stack.querySelectorAll(".stack-card").forEach(x=>x.remove());if(!cards.length){$("empty").classList.remove("hidden");$("count").textContent="";return}$("empty").classList.add("hidden");cards.forEach((c,i)=>{const d=document.createElement("article");d.className="stack-card "+(i===0?"active":"");d.style.setProperty("--y",(Math.min(i,3)*10)+"px");d.style.setProperty("--s",(1-Math.min(i,3)*.025));d.style.setProperty("--o",(1-Math.min(i,3)*.17));const h=headings[c.key]||["✦",c.key.toUpperCase()];d.innerHTML='<div class="kicker">'+h[0]+" "+h[1]+'</div><div class="card-title">'+esc(h[1])+'</div><div class="card-body">'+esc(c.text)+'</div><div class="card-foot"><span>BehindWords • Sylven</span><span>'+(i===0?"active layer":"behind")+"</span></div>";d.onpointerdown=e=>{if(i!==0||cards.length<2)return;dragging=true;dragX=e.clientX;d.setPointerCapture?.(e.pointerId)};d.onpointerup=e=>{if(!dragging)return;const dx=e.clientX-dragX;dragging=false;if(Math.abs(dx)>45)move(dx<0?"next":"prev")};stack.appendChild(d)});$("count").textContent=(cards.indexOf(cards[0])+1)+" / "+cards.length}
 function move(dir){if(cards.length<2)return;if(dir==="next")cards.push(cards.shift());else cards.unshift(cards.pop());render()}
@@ -492,7 +494,7 @@ $("decode").onclick=async()=>{
   if($("decode").disabled)return;
   const epoch=++analysisEpoch;++bwSelection;
   $("decode").disabled=true;$("decode").textContent="⏳ Unfolding…";
-  cards=[];analysis={surface:"",inside:"",next:""};deep={};deepPromise=null;decodedMessage="";bwSelected=null;
+  cards=[];analysis={surface:"",inside:"",emotionalDynamics:""};deep={};deepPromise=null;decodedMessage="";bwSelected=null;bwExpanded=false;
   render();bwSetScreen("loading",bwPhone.matches);
   $("empty").classList.remove("hidden");
   $("empty").innerHTML="<div><div class='orb'>◌</div><strong>Following the signal…</strong><div>Observing wording, context and psychological cues.</div></div>";
@@ -504,12 +506,13 @@ $("decode").onclick=async()=>{
     if(r.status===403){paint(0);bwError(d.message||"Deep Sight is required for this request.",true);openVeil();return}
     if(!r.ok)throw Error(d.error||d.message||"Analysis failed.");
     analysis=parse(d.analysis,freeMap);
-    if("remaining" in d)paint(d.remaining);
-    if(!bwHasAnalysis())throw Error("No readable layers were returned. Please try again.");
+    if(!bwFreeKeys.every(key=>!!analysis[key]))throw Error("The complete analysis was not returned. Please try again.");
     decodedMessage=msg;
-    if(d.premium){premium=true;applyPremiumUI();requestDeep(msg,s,epoch).catch(e=>console.error("Deep Sight prefetch:",e))}
+    premium=!!d.premium;applyPremiumUI();
+    if("remaining" in d)paint(d.remaining);
+    if(premium)requestDeep(msg,s,epoch).catch(e=>console.error("Deep Sight prefetch:",e))
     $("empty").innerHTML="<div><div class='orb'>✦</div><strong>The message has been observed.</strong><div>Choose a layer above to reveal what sits beneath the words.</div></div>";
-    if(bwPhone.matches)bwShowPicker();else bwSetScreen("editor",false);
+    if(bwPhone.matches)bwShowDashboard();else bwSetScreen("editor",false);
   }catch(e){
     if(epoch!==analysisEpoch)return;
     console.error(e);
@@ -524,7 +527,7 @@ $("decode").onclick=async()=>{
 document.querySelectorAll(".chip").forEach(ch=>ch.onclick=async()=>{
   const key=ch.dataset.key;if(key==="veil")return openVeil();
   if(!Object.values(analysis).some(Boolean))return toast("Decode a message first.");
-  if(!["surface","inside","next"].includes(key)){
+  if(!bwFreeKeys.includes(key)){
     if(!premium)return openVeil();
     const epoch=analysisEpoch;
     if(!deep[key]){
@@ -551,21 +554,21 @@ $("closeVeil").onclick=()=>$("veilModal").classList.remove("open");$("veilModal"
 
 $("deepBtn").onclick=async()=>{if(premium){$("veilModal").classList.remove("open");return toast("Deep Sight is already active.")}const s=await session();if(!s){$("veilModal").classList.remove("open");$("authScreen").classList.remove("hidden");$("authScreen").scrollIntoView({behavior:"smooth"});setMode("login");return setStatus("Sign in or create an account to activate Deep Sight.","success")} $("deepBtn").disabled=true;$("deepStatus").textContent="Opening secure checkout…";try{const r=await fetch(BACKEND_URL+"/create-subscription",{method:"POST",headers:{Authorization:"Bearer "+s.access_token}}),d=await r.json();if(!r.ok)throw Error(d.message||d.error||"Payment setup is unavailable.");if(!window.Razorpay)throw Error("Secure checkout could not load.");const options={key:d.key_id,subscription_id:d.subscription_id,name:"BehindWords",description:"Deep Sight — ₹99/month",prefill:{email:s.user?.email||""},theme:{color:"#8b5cf6"},handler:async function(){for(let i=0;i<10;i++){if(await refreshSubscription())break;if(i<9)await new Promise(x=>setTimeout(x,1500))}if(premium){$("veilModal").classList.remove("open");toast("Deep Sight is now active ✦")}else{$("deepStatus").textContent="Payment received. Activation is still syncing — refresh in a moment."}}};const rz=new Razorpay(options);rz.on("payment.failed",()=>{$("deepStatus").textContent="Payment was not completed. Your account was not upgraded."});rz.open()}catch(e){$("deepStatus").textContent=e.message||"Payment could not be started."}finally{$("deepBtn").disabled=false}};
 $("copyIn").onclick=async()=>{try{await navigator.clipboard.writeText($("message").value);toast("Message copied.")}catch{toast("Copy was blocked by the browser.")}};
-$("clear").onclick=()=>{++analysisEpoch;++bwSelection;$("message").value="";analysis={surface:"",inside:"",next:""};deep={};deepPromise=null;decodedMessage="";cards=[];bwSelected=null;$("decode").disabled=false;$("decode").textContent="✦ Decode";render();bwInitialEmpty();bwSetScreen("editor",false);toast("The space is quiet again.")};
-// Shared result data; the phone presents one layer at a time.
+$("clear").onclick=()=>{++analysisEpoch;++bwSelection;$("message").value="";analysis={surface:"",inside:"",emotionalDynamics:""};deep={};deepPromise=null;decodedMessage="";cards=[];bwSelected=null;bwExpanded=false;$("decode").disabled=false;$("decode").textContent="✦ Decode";render();bwInitialEmpty();bwSetScreen("editor",false);toast("The space is quiet again.")};
+// Model C — a compact dashboard uses the existing shared analysis data.
 const bwPhone=matchMedia("(max-width:600px)");
 const bwLayers=[
-  ["surface","◌","Surface Behaviour"],
-  ["inside","🧠","Inside Psychology"],
-  ["next","🪞","Next Move"],
-  ["hiddenReality","🌑","Hidden Reality"],
-  ["emotionalDynamics","🌿","Emotional Dynamics"],
-  ["responseArchitecture","🪞","Response Architecture"]
+  ["surface","◌","Surface Behaviour","Surface"],
+  ["inside","🧠","Inside Psychology","Psychology"],
+  ["emotionalDynamics","♡","Emotional Dynamics","Emotions"],
+  ["hiddenReality","🌑","Hidden Reality","Hidden"],
+  ["next","🪞","Next Move","Next Move"],
+  ["responseArchitecture","↪","Response Architecture","Response"]
 ];
-let bwSelected=null,bwScreen="editor",bwSelection=0,bwSwipe=null;
+let bwSelected=null,bwScreen="editor",bwSelection=0,bwSwipe=null,bwExpanded=false,bwLastPremium=false;
 let decodedMessage="",analysisEpoch=0;
 const bwFreeKeys=bwLayers.slice(0,3).map(x=>x[0]);
-const bwHasAnalysis=()=>bwFreeKeys.some(key=>!!analysis[key]);
+const bwHasAnalysis=()=>bwFreeKeys.every(key=>!!analysis[key]);
 const bwIsPaid=key=>!!key&&!bwFreeKeys.includes(key);
 const bwAvailable=()=>premium?bwLayers:bwLayers.slice(0,3);
 function bwSetScreen(screen,scroll=true){
@@ -583,58 +586,79 @@ function bwUsageSync(){
   $("bwUsageFill").style.width=$("usageFill").style.width;
 }
 function bwAccessSync(){
-  $("bwDoorStatus").textContent=premium?"Your 3 advanced layers are active":"Explore 3 advanced layers · ₹99/month";
-  $("bwResultDeep").textContent=premium?"✦ Premium layers":"✦ Deep Sight";
-  bwUsageSync();
-  if(!premium&&bwIsPaid(bwSelected)){
-    ++bwSelection;bwSelected=bwFreeKeys.find(k=>analysis[k])||"surface";
-    if(bwScreen==="results"&&bwHasAnalysis())bwShowLayer(bwSelected,false);
+  const changed=bwLastPremium!==premium;
+  if(bwLastPremium&&!premium){
+    // A revoked or logged-out session must not retain readable premium cards.
+    ++bwSelection;deep={};deepPromise=null;
+    cards=cards.filter(c=>!bwIsPaid(c.key));render();
   }
-  if(bwScreen==="picker")bwBuildMenu("picker");
-  if($("bwLayerDialog").open)bwBuildMenu();
-  bwUpdateNav();
+  bwLastPremium=premium;
+  $("bwDoorStatus").textContent=premium?"Your 3 advanced layers are active":"Explore 3 advanced layers · ₹99/month";
+  bwUsageSync();bwRefreshTiles();bwUpdateNav();
+  if(changed&&bwScreen==="results"&&bwSelected&&bwIsPaid(bwSelected)&&bwHasAnalysis()){
+    bwShowLayer(bwSelected,false);
+  }
 }
-function bwCloseMenu(){
-  if($("bwLayerDialog").open)$("bwLayerDialog").close();
-}
-function bwBuildMenu(target="dialog"){
-  const groups=target==="picker"?["bwPickerCore","bwPickerPaid"]:["bwCoreOptions","bwPaidOptions"];
-  for(const [group,items] of [[groups[0],bwLayers.slice(0,3)],[groups[1],bwLayers.slice(3)]]){
+function bwBuildTiles(){
+  for(const [group,items] of [["bwCoreOptions",bwLayers.slice(0,3)],["bwPaidOptions",bwLayers.slice(3)]]){
     const parent=$(group);parent.replaceChildren();
-    for(const [key,symbol,label] of items){
-      const b=document.createElement("button");b.type="button";b.className="bw-layer-option";
-      b.setAttribute("aria-current",String(key===bwSelected));
-      const icon=document.createElement("span");icon.textContent=symbol;icon.setAttribute("aria-hidden","true");
-      const name=document.createElement("strong");name.textContent=label;
-      const status=document.createElement("small");status.textContent=bwIsPaid(key)&&!premium?"Locked":key===bwSelected?"Reading":"Open";
-      b.append(icon,name,status);
-      b.onclick=()=>{bwCloseMenu();if(bwIsPaid(key)&&!premium){openVeil();return}bwShowLayer(key)};
+    for(const [key,symbol,label,short] of items){
+      const b=document.createElement("button");b.type="button";b.className="bw-layer-tile";
+      b.dataset.layer=key;
+      b.setAttribute("aria-label",label);b.setAttribute("title",label);
+      const icon=document.createElement("span");icon.className="bw-tile-symbol";icon.textContent=symbol;icon.setAttribute("aria-hidden","true");
+      const name=document.createElement("span");name.className="bw-tile-label";name.textContent=short;
+      b.append(icon,name);b.onclick=()=>bwShowLayer(key);
       parent.appendChild(b);
     }
   }
 }
-function bwShowPicker(scroll=true){
-  if(!bwHasAnalysis())return;
-  ++bwSelection;
-  bwBuildMenu("picker");
-  bwSetScreen("picker",scroll);
-  if(scroll&&bwPhone.matches)$("bwPickTitle").focus({preventScroll:true});
-}
-function bwOpenMenu(){
-  if(!bwPhone.matches||!bwHasAnalysis())return;
-  bwBuildMenu();if(!$("bwLayerDialog").open)$("bwLayerDialog").showModal();
+function bwRefreshTiles(){
+  for(const group of ["bwCoreOptions","bwPaidOptions"]){
+    for(const b of $(group).children){
+      const item=bwLayers.find(x=>x[0]===b.dataset.layer);if(!item)continue;
+      const [key,symbol,label]=item,locked=bwIsPaid(key)&&!premium;
+      b.setAttribute("aria-pressed",String(key===bwSelected));
+      b.setAttribute("aria-label",label+(locked?", premium locked":""));
+      b.children[0].textContent=locked?"🔒":symbol;
+    }
+  }
+  $("bwPremiumStatus").textContent=premium?"Active":"Premium";
+  $("bwPremiumChevron").textContent=bwExpanded?"⌃":"⌄";
+  $("bwPremiumToggle").setAttribute("aria-expanded",String(bwExpanded));
+  $("bwPaidOptions").classList.toggle("hidden",!bwExpanded);
 }
 function bwUpdateNav(){
-  const list=bwAvailable(),index=Math.max(0,list.findIndex(x=>x[0]===bwSelected));
-  $("bwCount").textContent="Layer "+(index+1)+" of "+list.length;
-  $("bwPrev").disabled=index===0;
-  $("bwNext").disabled=index===list.length-1;
-  $("bwDots").replaceChildren(...list.map((_,i)=>{const dot=document.createElement("span");if(i===index)dot.className="current";return dot}));
+  const list=bwAvailable(),index=list.findIndex(x=>x[0]===bwSelected);
+  $("bwCount").textContent=index>=0?"Layer "+(index+1)+" of "+list.length:"Choose layer";
+  $("bwPrev").disabled=index<=0;
+  $("bwNext").disabled=index<0||index===list.length-1;
+}
+function bwShowDashboard(scroll=true){
+  if(!bwHasAnalysis())return;
+  if(bwSelected){bwShowLayer(bwSelected,scroll);return}
+  ++bwSelection;
+  $("bwChoosePrompt").classList.remove("hidden");
+  $("bwSelectedPanel").classList.add("hidden");
+  bwSetScreen("results",scroll);bwRefreshTiles();bwUpdateNav();
+}
+function bwSelectPanel(key,scroll=true){
+  bwSelected=key;
+  if(bwIsPaid(key))bwExpanded=true;
+  const item=bwLayers.find(x=>x[0]===key);
+  $("bwResultTitle").textContent=item[2];
+  $("bwResultLabel").textContent=bwIsPaid(key)?"Deep Sight · Premium":"Core layer · Free";
+  $("bwChoosePrompt").classList.add("hidden");
+  $("bwSelectedPanel").classList.remove("hidden");
+  bwSetScreen("results",scroll);bwRefreshTiles();bwUpdateNav();
 }
 function bwCardContent(text){
+  $("bwLockedCard").classList.add("hidden");
   $("bwCardText").textContent=text;
   $("bwCardText").classList.remove("hidden");
   $("bwCardState").classList.add("hidden");
+  $("bwResultActions").classList.remove("hidden");
+  $("bwNavBar").classList.remove("hidden");
   $("bwCopyResult").disabled=false;
   if(bwPhone.matches&&text){
     cards=cards.filter(c=>c.key!==bwSelected);
@@ -642,11 +666,22 @@ function bwCardContent(text){
   }
 }
 function bwCardStatus(message,retry=false){
+  $("bwLockedCard").classList.add("hidden");
   $("bwCardText").classList.add("hidden");$("bwCardText").textContent="";
   $("bwCardState").classList.remove("hidden");
   $("bwCardStatus").textContent=message;
   $("bwCardPulse").classList.toggle("hidden",retry);
   $("bwCardRetry").classList.toggle("hidden",!retry);
+  $("bwResultActions").classList.add("hidden");
+  $("bwNavBar").classList.remove("hidden");
+  $("bwCopyResult").disabled=true;
+}
+function bwCardLocked(){
+  $("bwCardText").textContent="";$("bwCardText").classList.add("hidden");
+  $("bwCardState").classList.add("hidden");
+  $("bwLockedCard").classList.remove("hidden");
+  $("bwResultActions").classList.add("hidden");
+  $("bwNavBar").classList.add("hidden");
   $("bwCopyResult").disabled=true;
 }
 function requestDeep(message,authSession,epoch=analysisEpoch){
@@ -665,21 +700,13 @@ function requestDeep(message,authSession,epoch=analysisEpoch){
   deepPromise=pending;
   return pending;
 }
+
 async function bwShowLayer(key,scroll=true){
-  if(!bwHasAnalysis())return;
-  if(bwIsPaid(key)&&!premium){openVeil();return}
-  const item=bwLayers.find(x=>x[0]===key);if(!item)return;
+  if(!bwHasAnalysis()||!bwLayers.some(x=>x[0]===key))return;
   const seq=++bwSelection,epoch=analysisEpoch,paid=bwIsPaid(key);
-  bwSelected=key;
-  $("bwResultTitle").textContent=item[2];
-  $("bwResultLabel").textContent=paid?"Deep Sight · Premium":"Core layer";
-  bwSetScreen("results",scroll);bwUpdateNav();
-  if(scroll&&bwPhone.matches)$("bwResultTitle").focus({preventScroll:true});
-  if(!paid){
-    if(analysis[key])bwCardContent(analysis[key]);
-    else bwCardStatus("This layer was not returned. Choose another layer or decode the message again.",true);
-    return;
-  }
+  bwSelectPanel(key,scroll);
+  if(!paid){bwCardContent(analysis[key]);return}
+  if(!premium){bwCardLocked();return}
   if(deep[key]){bwCardContent(deep[key]);return}
   bwCardStatus("Opening this deeper layer…");
   try{
@@ -693,7 +720,7 @@ async function bwShowLayer(key,scroll=true){
 }
 function bwNavigate(delta){
   const list=bwAvailable(),i=list.findIndex(x=>x[0]===bwSelected),next=list[i+delta];
-  if(next)bwShowLayer(next[0]);
+  if(i>=0&&next)bwShowLayer(next[0]);
 }
 function bwError(message,limit=false){
   $("bwErrorText").textContent=message;
@@ -701,44 +728,36 @@ function bwError(message,limit=false){
   bwSetScreen("error");
 }
 function bwPremiumDoor(){
-  if(premium&&bwHasAnalysis()){
-    if(bwScreen==="results"&&bwSelected)bwOpenMenu();
-    else bwShowPicker();
-  }else openVeil();
+  if(premium&&bwHasAnalysis()){bwExpanded=true;bwShowDashboard()}
+  else openVeil();
 }
 $("bwBack").onclick=()=>{++bwSelection;bwSetScreen("editor")};
-$("bwPickerBack").onclick=()=>{++bwSelection;bwSetScreen("editor")};
-$("bwResume").onclick=()=>bwSelected?bwShowLayer(bwSelected):bwShowPicker();
+$("bwResume").onclick=()=>bwShowDashboard();
 $("bwErrorEdit").onclick=()=>bwSetScreen("editor");
 $("bwErrorDeep").onclick=openVeil;
 $("bwDoor").onclick=bwPremiumDoor;
-$("bwResultDeep").onclick=bwPremiumDoor;
-$("bwLayerMenu").onclick=bwOpenMenu;
-$("bwNavMenu").onclick=bwOpenMenu;
-$("bwCloseMenu").onclick=bwCloseMenu;
-$("bwLayerDialog").addEventListener("click",e=>{if(e.target===$("bwLayerDialog")){const r=e.target.getBoundingClientRect();if(e.clientY<r.top||e.clientX<r.left||e.clientX>r.right)bwCloseMenu()}});
+$("bwPremiumToggle").onclick=()=>{bwExpanded=!bwExpanded;bwRefreshTiles()};
+$("bwUnlockLayer").onclick=openVeil;
+$("bwNavMenu").onclick=()=>{if(bwIsPaid(bwSelected)){bwExpanded=true;bwRefreshTiles()}$("bwLayerNav").scrollIntoView({behavior:"smooth",block:"start"});const node=[...$("bwCoreOptions").children,...$("bwPaidOptions").children].find(el=>el.dataset.layer===bwSelected);node?.focus({preventScroll:true})};
 $("bwPrev").onclick=()=>bwNavigate(-1);$("bwNext").onclick=()=>bwNavigate(1);
 $("bwCardRetry").onclick=()=>{if(bwIsPaid(bwSelected))bwShowLayer(bwSelected);else bwSetScreen("editor")};
 $("bwGuestBack").onclick=()=>{$("authScreen").classList.add("hidden");window.scrollTo(0,0)};
-$("bwCopyResult").onclick=async()=>{try{await navigator.clipboard.writeText($("bwCardText").textContent);toast("Layer copied.")}catch{toast("Copy was blocked by the browser.")}};
+$("bwCopyResult").onclick=async()=>{if($("bwCopyResult").disabled)return;try{await navigator.clipboard.writeText($("bwCardText").textContent);toast("Layer copied.")}catch{toast("Copy was blocked by the browser.")}};
 $("bwCard").addEventListener("pointerdown",e=>{if(e.pointerType==="touch"&&e.isPrimary)bwSwipe={x:e.clientX,y:e.clientY}});
 $("bwCard").addEventListener("pointercancel",()=>bwSwipe=null);
 $("bwCard").addEventListener("pointerup",e=>{if(!bwSwipe)return;const dx=e.clientX-bwSwipe.x,dy=e.clientY-bwSwipe.y;bwSwipe=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)bwNavigate(dx<0?1:-1)});
 bwPhone.addEventListener("change",e=>{
-  bwCloseMenu();
   if(!e.matches)return;
   if($("decode").disabled){bwSetScreen("loading",false);return}
   if(bwHasAnalysis()){
     const key=cards[0]?.key;
     if(key&&bwLayers.some(x=>x[0]===key)&&(!bwIsPaid(key)||premium))bwSelected=key;
-    if(bwScreen==="results"&&bwSelected)bwShowLayer(bwSelected,false);
-    else if(bwScreen==="picker"||!bwSelected)bwShowPicker(false);
-    else bwSetScreen(bwScreen,false);
+    bwShowDashboard(false);
   }else if(bwScreen!=="error")bwSetScreen("editor",false);
 });
 new MutationObserver(bwUsageSync).observe($("usageText"),{childList:true,characterData:true,subtree:true});
 new MutationObserver(bwUsageSync).observe($("usageFill"),{attributes:true,attributeFilter:["style"]});
-bwUsageSync();bwUpdateNav();
+bwBuildTiles();bwUsageSync();bwRefreshTiles();bwUpdateNav();
 
 </script>
 </body>
