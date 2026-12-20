@@ -213,6 +213,111 @@
   *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
 }
 </style>
+<style>
+/* Sylven Hybrid — phone-only presentation, shared analysis and billing. */
+.bw-mobile{display:none}
+@media(max-width:600px){
+  body{padding:0 16px max(18px,env(safe-area-inset-bottom));background:radial-gradient(420px at 50% 0%,#1c1136 0%,transparent 68%),#05040a}
+  .app{max-width:480px}
+  .bw-mobile{display:block}
+  .bw-desktop-brand{display:none}
+  .header{margin:0 -1px 20px;padding:16px 0 13px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:none;border:0;border-bottom:1px solid #ffffff12;border-radius:0;box-shadow:none;backdrop-filter:none;animation:none}
+  .brand{gap:10px;min-width:0}
+  .brand .eye{width:40px;height:40px;flex-basis:40px;border-radius:12px}
+  .brand h1{font-size:16px;letter-spacing:-.35px;font-weight:750}
+  .brand p{font-size:10px;line-height:1.4;white-space:normal;max-width:205px;margin:3px 0 0}
+  .brand .line,.usage-header{display:none}
+  .header-tools{gap:0}
+  .actions .btn{font-size:11px;min-height:44px;padding:8px 11px;border-radius:12px;white-space:nowrap;color:#d9c2f9;border-color:#b77aff33;background:#a56cff0d}
+  .layout{display:block}
+  .layout>.panel:nth-child(2){display:none}
+  .layout>.panel:first-child{background:none;border:0;box-shadow:none;padding:0;backdrop-filter:none;animation:none}
+  .layout>.panel:first-child .choose,.layout>.panel:first-child .core-group,.layout>.panel:first-child #premiumSection,.layout>.panel:first-child .foot{display:none!important}
+  .layout>.panel:first-child .label{font-size:26px;font-weight:750;line-height:1.18;letter-spacing:-.8px;max-width:325px;margin:0 0 8px}
+  .layout>.panel:first-child .hint{font-size:13px;line-height:1.55;color:#aca5b8;margin:0 0 20px}
+  .message{display:block;min-height:166px;max-height:65vh;font-size:16px;line-height:1.55;padding:15px;border-radius:18px;border-color:#a56cff30;background:linear-gradient(150deg,#100c1d,#090710);resize:vertical;color:#f0eaf8}
+  .message::placeholder{color:#80758e}
+  .controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .controls .btn{min-height:44px;font-size:13px;border-radius:12px;padding:10px}
+  .controls #decode{grid-column:1/-1;min-height:52px;font-size:15px;letter-spacing:.1px;box-shadow:0 8px 24px #8b4cff32}
+  .controls #copyIn,.controls #clear{color:#c4b9d2;background:#ffffff04}
+  .bw-usage{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:15px;font-size:12px;color:#aaa0b6}
+  .bw-usage strong{color:#d6c8ec;font-size:12px;font-weight:650}
+  .bw-usage .track{flex:0 0 66px;height:4px}
+  .bw-door{display:flex;align-items:center;gap:12px;width:100%;min-height:74px;text-align:left;color:#eadffd;padding:13px;margin-top:22px;border-radius:17px;border:1px solid #a56cff33;background:linear-gradient(120deg,#29163d99,#120c1c99);cursor:pointer}
+  .bw-door .bw-icon{display:grid;place-items:center;flex:0 0 39px;height:39px;background:#b27aff18;border:1px solid #b27aff28;border-radius:12px;color:#d3a6ff;font-size:23px}
+  .bw-door .bw-door-text{flex:1;min-width:0}
+  .bw-door strong,.bw-door small{display:block}
+  .bw-door strong{font-size:14px;font-weight:700}
+  .bw-door small{font-size:11px;color:#b8a6cc;line-height:1.45;margin-top:4px}
+  .bw-door .bw-chevron{color:#c69bff;font-size:20px;margin-left:auto}
+  .bw-resume{width:100%;margin-top:12px;min-height:44px;border-color:#b27aff50;color:#d9b8ff;border-radius:12px;font-size:13px}
+  #app[data-bw-screen="results"] .layout,#app[data-bw-screen="loading"] .layout,#app[data-bw-screen="error"] .layout{display:none}
+  #app[data-bw-screen="editor"] #bwResults,#app[data-bw-screen="results"] #bwLoading,#app[data-bw-screen="results"] #bwError,#app[data-bw-screen="editor"] #bwLoading,#app[data-bw-screen="editor"] #bwError,#app[data-bw-screen="loading"] #bwResults,#app[data-bw-screen="loading"] #bwError,#app[data-bw-screen="error"] #bwResults,#app[data-bw-screen="error"] #bwLoading{display:none}
+  .bw-loading,.bw-error{min-height:calc(100svh - 185px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:17px;padding:30px 16px;text-align:center}
+  .bw-loading h2,.bw-error h2{font-size:22px;letter-spacing:-.5px;margin:0;font-weight:700}
+  .bw-loading p,.bw-error p{margin:0;max-width:280px;color:#b0a6be;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+  .bw-pulse{width:84px;height:84px;padding:7px;border:1px solid #a56cff55;border-radius:25px;background:#1a0e30;box-shadow:0 0 34px #935bff44;animation:bwPulse 2.4s ease-in-out infinite}
+  .bw-pulse img{width:100%;height:100%;border-radius:18px;object-fit:cover}
+  .bw-loading .bw-progress{width:105px;height:3px;border-radius:5px;background:#a56cff22;overflow:hidden}
+  .bw-progress::before{content:"";display:block;height:100%;width:45%;background:#c18dff;border-radius:5px;animation:bwFlow 1.6s ease-in-out infinite}
+  @keyframes bwPulse{50%{box-shadow:0 0 55px #935bff77;transform:scale(1.04)}}
+  @keyframes bwFlow{0%{transform:translateX(-100%)}100%{transform:translateX(230%)}}
+  .bw-error .btn{min-height:46px;border-radius:12px;font-size:14px;width:100%;max-width:280px}
+  #bwResults{min-width:0}
+  .bw-result-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:19px}
+  .bw-result-top .btn{min-height:44px;border-radius:12px;font-size:12px;padding:9px 12px;color:#cbbcda}
+  .bw-result-top #bwLayerMenu{color:#e2c5ff;background:#b27aff12;border-color:#b27aff35}
+  .bw-result-label{font-size:11px;color:#bba2db;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;margin:0 0 8px}
+  .bw-result-title{font-size:28px;line-height:1.16;letter-spacing:-.8px;font-weight:750;margin:0 0 20px;overflow-wrap:anywhere}
+  .bw-card{min-height:260px;padding:20px 17px;border:1px solid #a56cff29;border-radius:22px;background:linear-gradient(145deg,#181023,#0d0a13);box-shadow:0 16px 45px #0006;touch-action:pan-y}
+  .bw-card-text{font-size:15px;line-height:1.75;color:#e5ddee;white-space:pre-wrap;overflow-wrap:anywhere}
+  .bw-card-state{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;min-height:220px;text-align:center;color:#c8b8dc;font-size:14px;line-height:1.6}
+  .bw-card-state .bw-pulse{width:62px;height:62px;border-radius:19px}
+  .bw-card-state .bw-pulse img{border-radius:13px}
+  .bw-card-state .btn{min-height:44px;border-radius:12px;font-size:13px}
+  .bw-result-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:15px}
+  .bw-result-actions .btn{font-size:12px;min-height:44px;padding:10px 13px;border-radius:11px;color:#c6b5d9}
+  .bw-result-actions #bwResultDeep{color:#d8acff;border-color:#a56cff35}
+  .bw-nav{position:sticky;bottom:0;z-index:11;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px -2px 0;padding:12px 2px max(12px,env(safe-area-inset-bottom));background:linear-gradient(180deg,#05040af0,#05040a);border-top:1px solid #ffffff15;backdrop-filter:blur(12px)}
+  .bw-nav button{width:49px;height:49px;border-radius:15px;border:1px solid #b27aff32;background:#160e25;color:#f0dfff;font-size:21px;cursor:pointer}
+  .bw-nav button:disabled{opacity:.4}
+  .bw-nav-center{text-align:center;flex:1;min-width:0}
+  .bw-nav-center strong{display:block;font-size:13px;font-weight:600;color:#e1caee}
+  .bw-dots{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px}
+  .bw-dots span{width:6px;height:6px;border-radius:99px;background:#554461}
+  .bw-dots .current{width:20px;background:#c49aff}
+  #bwLayerDialog{position:fixed;inset:auto 0 0;margin:0 auto;width:100%;max-width:480px;max-height:85vh;max-height:85dvh;padding:18px 16px max(20px,env(safe-area-inset-bottom));background:#130e1d;color:#f3ebff;border:1px solid #b27aff40;border-radius:24px 24px 0 0;overflow:auto;overscroll-behavior:contain}
+  #bwLayerDialog::backdrop{background:#030208c9;backdrop-filter:blur(5px)}
+  .bw-sheet-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}
+  .bw-sheet-title h2{font-size:20px;margin:0;letter-spacing:-.4px}
+  .bw-sheet-title button{min-height:44px;padding:9px 14px;font-size:12px;border-radius:12px}
+  .bw-sheet-section{color:#a99ab9;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin:15px 0 8px}
+  .bw-layer-option{display:flex;align-items:center;text-align:left;width:100%;gap:10px;min-height:53px;padding:10px 12px;margin:5px 0;border:1px solid #ffffff12;border-radius:13px;background:#ffffff04;color:#e6dded;cursor:pointer;font:inherit}
+  .bw-layer-option>span:first-child{display:grid;place-items:center;width:29px;font-size:17px}
+  .bw-layer-option>strong{flex:1;font-size:13px;font-weight:600}
+  .bw-layer-option>small{font-size:10px;color:#b8a1d4}
+  .bw-layer-option[aria-current="true"]{border-color:#b27aff66;background:#b27aff15}
+  .bw-layer-option:focus-visible,.bw-nav button:focus-visible,.bw-door:focus-visible{outline:2px solid #c49aff;outline-offset:2px}
+  #authScreen:not(.hidden)~#app{display:none}
+  .auth{min-height:calc(100svh - 18px)}
+  .auth-box{padding:24px 18px}
+  .auth .tab,.auth .btn,.auth input{min-height:44px;font-size:16px}
+  #bwGuestBack{margin-top:12px;width:100%;font-size:13px}
+  .modal{padding:16px}
+  .modal-box{max-height:88dvh;padding:22px 18px}
+  .modal h2{font-size:23px}
+  .modal p,.modal li{font-size:14px;line-height:1.58}
+  .modal-actions{flex-wrap:wrap}
+  .modal-actions .btn{min-height:44px;font-size:13px;min-width:120px}
+  .modal-status{font-size:12px;line-height:1.4}
+  .toast{font-size:12px;bottom:max(18px,env(safe-area-inset-bottom));padding:11px 14px}
+  #app>.bw-disclaimer{margin:19px 0 8px!important;font-size:11px!important;line-height:1.5;color:#94899f!important}
+  @media(max-width:350px){body{padding-left:12px;padding-right:12px}.brand p{font-size:9px}.brand h1{font-size:15px}.brand .eye{width:34px;height:34px;flex-basis:34px}.actions .btn{padding:8px;font-size:10px}.bw-result-title{font-size:25px}.bw-card{padding:16px 14px}}
+}
+@media(prefers-reduced-motion:reduce){.bw-pulse,.bw-progress::before{animation:none!important}}
+#bwLayerDialog:not([open]){display:none}
+</style>
 </head>
 <body>
 <section id="authScreen" class="auth hidden">
@@ -225,13 +330,14 @@
 <div class="field"><label>Password</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="••••••••"></div>
 <button id="authSubmit" class="btn primary" style="width:100%">Enter BehindWords</button>
 <div id="authStatus" class="auth-status"></div>
+<button id="bwGuestBack" class="bw-mobile btn" type="button">← Continue without login</button>
 <div class="tiny">Authentication is handled by Supabase. BehindWords never sees your password.</div>
 </div>
 </section>
 
-<main id="app" class="app">
+<main id="app" class="app" data-bw-screen="editor">
 <header class="header">
-<div class="brand"><div class="eye"><img src="sylven_eye3.png" alt="Sylven"></div><div><h1>BehindWords — Sylven Mode</h1><p>Read the surface. Explore the mind. Look beneath.</p><div class="line"></div></div></div>
+<div class="brand"><div class="eye"><img src="sylven_eye3.png" alt="Sylven"></div><div><h1><span class="bw-desktop-brand">BehindWords — Sylven Mode</span><span class="bw-mobile">BehindWords</span></h1><p>Read the surface. Explore the mind. Look beneath.</p><div class="line"></div></div></div>
 <div class="actions"><div class="header-tools"><button id="logoutBtn" class="btn">Premium Login</button><div class="usage usage-header"><div class="usage-top"><span>First Glimpses</span><strong id="usageText">3 left today</strong></div><div class="track"><div id="usageFill" class="fill"></div></div></div></div></div>
 </header>
 
@@ -240,6 +346,9 @@
 <div class="label">Bring a message into the light.</div><div class="hint">Paste a message or small conversation. Context creates clarity.</div>
 <textarea id="message" class="message" placeholder="Paste a message here…"></textarea>
 <div class="controls"><button id="decode" class="btn primary">✦ Decode</button><button id="copyIn" class="btn">Copy</button><button id="clear" class="btn">Clear</button></div>
+<div class="bw-mobile bw-usage"><span>First Glimpses</span><strong id="bwUsageText">3 left today</strong><div class="track" aria-hidden="true"><div id="bwUsageFill" class="fill"></div></div></div>
+<button id="bwResume" class="bw-mobile btn bw-resume hidden" type="button">Return to revelations →</button>
+<button id="bwDoor" class="bw-mobile bw-door" type="button"><span class="bw-icon" aria-hidden="true">✦</span><span class="bw-door-text"><strong>Deep Sight</strong><small id="bwDoorStatus">Explore 3 advanced layers · ₹99/month</small></span><span class="bw-chevron" aria-hidden="true">›</span></button>
 <div class="choose">Choose a layer</div>
 <div class="layer-group core-group">
 <div class="group-head"><div><strong>Core Layers</strong><span>Essential insights</span></div><small>Free</small></div>
@@ -267,7 +376,46 @@
 <div class="nav"><button id="prev">←</button><span id="count" class="count"></span><button id="next">→</button></div>
 </section>
 </div>
-<div style="text-align:center;color:#666b74;font-size:10px;margin:20px">BehindWords is an interpretation tool for reflection — not a literal window into another person's mind.</div>
+<section id="bwLoading" class="bw-mobile bw-loading" role="status" aria-live="polite">
+  <div class="bw-pulse"><img src="sylven_eye3.png" alt=""></div>
+  <h2>Looking beneath the words.</h2>
+  <p>Observing the wording, context and psychological cues.</p>
+  <div class="bw-progress" aria-hidden="true"></div>
+</section>
+<section id="bwError" class="bw-mobile bw-error" aria-live="polite">
+  <div class="bw-pulse"><img src="sylven_eye3.png" alt=""></div>
+  <h2>The signal was interrupted.</h2>
+  <p id="bwErrorText"></p>
+  <button id="bwErrorEdit" class="btn primary" type="button">Return to message</button>
+  <button id="bwErrorDeep" class="btn hidden" type="button">Explore Deep Sight</button>
+</section>
+<section id="bwResults" class="bw-mobile" aria-label="Analysis results">
+  <div class="bw-result-top"><button id="bwBack" class="btn" type="button">← Message</button><button id="bwLayerMenu" class="btn" type="button" aria-haspopup="dialog">☷ All layers</button></div>
+  <div id="bwResultLabel" class="bw-result-label">Core layer</div>
+  <h2 id="bwResultTitle" class="bw-result-title" tabindex="-1">Surface Behaviour</h2>
+  <article id="bwCard" class="bw-card" aria-labelledby="bwResultTitle">
+    <div id="bwCardText" class="bw-card-text"></div>
+    <div id="bwCardState" class="bw-card-state hidden" role="status">
+      <div id="bwCardPulse" class="bw-pulse"><img src="sylven_eye3.png" alt=""></div>
+      <div id="bwCardStatus"></div>
+      <button id="bwCardRetry" class="btn primary hidden" type="button">Try again</button>
+    </div>
+  </article>
+  <div class="bw-result-actions"><button id="bwCopyResult" class="btn" type="button">Copy layer</button><button id="bwResultDeep" class="btn" type="button">✦ Deep Sight</button></div>
+  <nav class="bw-nav" aria-label="Navigate analysis layers">
+    <button id="bwPrev" type="button" aria-label="Previous layer">←</button>
+    <div class="bw-nav-center"><strong id="bwCount" aria-live="polite"></strong><div id="bwDots" class="bw-dots" aria-hidden="true"></div></div>
+    <button id="bwNext" type="button" aria-label="Next layer">→</button>
+  </nav>
+</section>
+<dialog id="bwLayerDialog" class="bw-mobile" aria-labelledby="bwSheetTitle">
+  <div class="bw-sheet-title"><h2 id="bwSheetTitle">All layers</h2><button id="bwCloseMenu" class="btn" type="button">Done</button></div>
+  <div class="bw-sheet-section">Core · Free</div>
+  <div id="bwCoreOptions"></div>
+  <div class="bw-sheet-section">Deep Sight · Premium</div>
+  <div id="bwPaidOptions"></div>
+</dialog>
+<div class="bw-disclaimer" style="text-align:center;color:#666b74;font-size:10px;margin:20px">BehindWords is an interpretation tool for reflection — not a literal window into another person's mind.</div>
 </main>
 
 <div id="veilModal" class="modal"><div class="modal-box"><div class="modal-symbol">✦</div><h2>The Veil</h2><p>The first glimpse shows what is visible. Deeper layers explore what may sit beneath the words, with more context and psychological detail.</p><ul><li>🌑 Hidden Reality</li><li>🌿 Emotional Dynamics</li><li>🪞 Response Architecture</li></ul><div class="modal-actions"><button id="closeVeil" class="btn">Stay here</button><button id="deepBtn" class="btn primary">Unlock Deep Sight</button></div><div id="deepStatus" class="modal-status">Deep Sight • ₹99 / month • secure Razorpay checkout</div></div></div>
@@ -293,7 +441,7 @@ function setMode(m){mode=m;const signup=m==="signup";$("loginTab").classList.tog
 async function session(){return (await sb.auth.getSession()).data.session}
 function deviceId(){let id=localStorage.getItem("bw_device_id");if(!id){id=crypto.randomUUID?crypto.randomUUID():("bw"+Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2));localStorage.setItem("bw_device_id",id)}return id}
 async function apiHeaders(json=false){const h={"X-Device-ID":deviceId()};if(json)h["Content-Type"]="application/json";const s=await session();if(s?.access_token)h.Authorization="Bearer "+s.access_token;return h}
-async function enter(){ $("authScreen").classList.add("hidden");$("app").classList.remove("hidden");$("logoutBtn").textContent="Log out";await updateUsage();await refreshSubscription()}
+async function enter(){ $("authScreen").classList.add("hidden");$("app").classList.remove("hidden");$("logoutBtn").textContent="Log out";await updateUsage();await refreshSubscription();if(bwPhone.matches)window.scrollTo(0,0)}
 $("loginTab").onclick=()=>setMode("login");$("signupTab").onclick=()=>setMode("signup");
 $("authSubmit").onclick=async()=>{const email=$("authEmail").value.trim(),password=$("authPassword").value;if(!email||!password)return setStatus("Enter your email and password.","error");if(password.length<6)return setStatus("Password must be at least 6 characters.","error");$("authSubmit").disabled=true;try{if(mode==="signup"){const r=await sb.auth.signUp({email,password});if(r.error)throw r.error;if(r.data.session)enter();else{setMode("login");setStatus("Account created. Check your email, confirm it, then log in.","success")}}else{const r=await sb.auth.signInWithPassword({email,password});if(r.error)throw r.error;enter()}}catch(e){console.error(e);setStatus(e.message||"Authentication failed.","error")}finally{$("authSubmit").disabled=false}};
 $("logoutBtn").onclick=async()=>{const s=await session();if(s){await sb.auth.signOut();premium=false;applyPremiumUI();$("logoutBtn").textContent="Premium Login";await updateUsage();toast("Logged out. Free access remains open.")}else{$("authScreen").classList.remove("hidden");$("authScreen").scrollIntoView({behavior:"smooth"});setMode("login")}};
@@ -301,8 +449,8 @@ $("logoutBtn").onclick=async()=>{const s=await session();if(s){await sb.auth.sig
 
 function paint(n){if(n===null||premium){$("usageText").textContent="∞";$("usageFill").style.width="100%";return}n=Math.max(0,Math.min(3,Number(n)||0));$("usageText").textContent=n+" left today";$("usageFill").style.width=(n/3*100)+"%"}
 async function updateUsage(){try{const r=await fetch(BACKEND_URL+"/usage",{headers:await apiHeaders()}),d=await r.json();if(r.ok){if(!d.premium)premium=false;paint(d.remaining);applyPremiumUI()}}catch(e){console.error(e)}}
-async function refreshSubscription(){const s=await session();if(!s)return false;try{const r=await fetch(BACKEND_URL+"/subscription-status",{headers:{Authorization:"Bearer "+s.access_token}}),d=await r.json();if(r.ok){premium=!!d.active;applyPremiumUI();paint(premium?null:3);return premium}}catch(e){console.error(e)}return false}
-function applyPremiumUI(){const paid=$("paidChips"),veil=$("veilChip"),section=$("premiumSection");if(!paid||!veil||!section)return;if(premium){section.style.display="block";veil.innerHTML="✦ Deep Sight <span class='status-text'>Active</span>";veil.classList.remove("locked");$("stackHint").textContent="All layers are open."}else{section.style.display="none";veil.innerHTML="✦ Deep Sight <span class='status-text'>Unlock</span>";veil.classList.add("locked");$("stackHint").textContent="A quiet place for what unfolds."}}
+async function refreshSubscription(){const s=await session();if(!s)return false;try{const r=await fetch(BACKEND_URL+"/subscription-status",{headers:{Authorization:"Bearer "+s.access_token}}),d=await r.json();if(r.ok){premium=!!d.active;applyPremiumUI();if(premium)paint(null);else await updateUsage();return premium}}catch(e){console.error(e)}return false}
+function applyPremiumUI(){const paid=$("paidChips"),veil=$("veilChip"),section=$("premiumSection");if(!paid||!veil||!section)return;if(premium){section.style.display="block";veil.innerHTML="✦ Deep Sight <span class='status-text'>Active</span>";veil.classList.remove("locked");$("stackHint").textContent="All layers are open."}else{section.style.display="none";veil.innerHTML="✦ Deep Sight <span class='status-text'>Unlock</span>";veil.classList.add("locked");$("stackHint").textContent="A quiet place for what unfolds."}bwAccessSync()}
 
 const headings={surface:["🌙","SURFACE BEHAVIOUR"],inside:["🧠","INSIDE PSYCHOLOGY"],next:["🪞","NEXT MOVE"],hiddenReality:["🌑","HIDDEN REALITY"],emotionalDynamics:["🌿","EMOTIONAL DYNAMICS"],patternLens:["👁","PATTERN LENS"],unsaidTension:["🕯","UNSAID TENSION"],responseArchitecture:["🪞","RESPONSE ARCHITECTURE"],deepSight:["✨","DEEP SIGHT"]};
 function norm(x){return String(x).replace(/^\s*#+\s*/,"").replace(/^\s*\d+[.)]\s*/,"").replace(/\*\*/g,"").replace(/[^\p{L}\p{N}\s]/gu,"").replace(/\s+/g," ").trim().toUpperCase()}
@@ -315,16 +463,245 @@ function move(dir){if(cards.length<2)return;if(dir==="next")cards.push(cards.shi
 $("prev").onclick=()=>move("prev");$("next").onclick=()=>move("next");
 $("stack").addEventListener("wheel",e=>{if(cards.length<2)return;e.preventDefault();move(e.deltaY>0?"next":"prev")},{passive:false});
 
-$("decode").onclick=async()=>{const msg=$("message").value.trim();if(!msg)return toast("Give me a message to observe first.");const s=await session();$("decode").disabled=true;$("decode").textContent="⏳ Unfolding…";cards=[];deep={};deepPromise=null;render();$("empty").classList.remove("hidden");$("empty").innerHTML="<div><div class='orb'>◌</div><strong>Following the signal…</strong><div>Observing wording, context and psychological cues.</div></div>";try{const r=await fetch(BACKEND_URL+"/analyze",{method:"POST",headers:await apiHeaders(true),body:JSON.stringify({message:msg})}),d=await r.json();if(r.status===429){paint(0);throw Error(d.message||"Your 3 free analyses for today have been used.")}if(r.status===403){paint(0);openVeil();return}if(!r.ok)throw Error(d.error||d.message||"Analysis failed.");analysis=parse(d.analysis,freeMap);if("remaining" in d)paint(d.remaining);if(d.premium){premium=true;applyPremiumUI();const premiumMsg=msg;const premiumSession=s;deepPromise=(async()=>{const r=await fetch(BACKEND_URL+"/deep-analyze",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+premiumSession.access_token},body:JSON.stringify({message:premiumMsg})});const dd=await r.json();if(!r.ok)throw Error(dd.message||dd.error||"Deep Sight failed.");const parsed=parse(dd.analysis,deepMap);if(!Object.keys(parsed).length)throw Error("Deep Sight returned an unreadable response.");return parsed})().catch(e=>{deepPromise=null;console.error("Deep Sight prefetch:",e);return null})} $("empty").innerHTML="<div><div class='orb'>✦</div><strong>The message has been observed.</strong><div>Choose a layer above to reveal what sits beneath the words.</div></div>"}catch(e){console.error(e);$("empty").innerHTML="<div><div class='orb'>!</div><strong>The signal was interrupted.</strong><div>"+esc(e.message)+"</div></div>"}finally{$("decode").disabled=false;$("decode").textContent="✦ Decode"}};
+$("decode").onclick=async()=>{
+  const msg=$("message").value.trim();
+  if(!msg)return toast("Give me a message to observe first.");
+  if($("decode").disabled)return;
+  const epoch=++analysisEpoch;++bwSelection;
+  $("decode").disabled=true;$("decode").textContent="⏳ Unfolding…";
+  cards=[];analysis={surface:"",inside:"",next:""};deep={};deepPromise=null;decodedMessage="";bwSelected="surface";
+  render();bwSetScreen("loading",bwPhone.matches);
+  $("empty").classList.remove("hidden");
+  $("empty").innerHTML="<div><div class='orb'>◌</div><strong>Following the signal…</strong><div>Observing wording, context and psychological cues.</div></div>";
+  try{
+    const s=await session();
+    const r=await fetch(BACKEND_URL+"/analyze",{method:"POST",headers:await apiHeaders(true),body:JSON.stringify({message:msg})}),d=await r.json();
+    if(epoch!==analysisEpoch)return;
+    if(r.status===429){paint(0);const message=d.message||"Your 3 free analyses for today have been used.";bwError(message,true);throw Error(message)}
+    if(r.status===403){paint(0);bwError(d.message||"Deep Sight is required for this request.",true);openVeil();return}
+    if(!r.ok)throw Error(d.error||d.message||"Analysis failed.");
+    analysis=parse(d.analysis,freeMap);
+    if("remaining" in d)paint(d.remaining);
+    if(!bwHasAnalysis())throw Error("No readable layers were returned. Please try again.");
+    decodedMessage=msg;
+    if(d.premium){premium=true;applyPremiumUI();requestDeep(msg,s,epoch).catch(e=>console.error("Deep Sight prefetch:",e))}
+    $("empty").innerHTML="<div><div class='orb'>✦</div><strong>The message has been observed.</strong><div>Choose a layer above to reveal what sits beneath the words.</div></div>";
+    if(bwPhone.matches)bwShowLayer(bwFreeKeys.find(k=>analysis[k])||"surface");else bwSetScreen("editor",false);
+  }catch(e){
+    if(epoch!==analysisEpoch)return;
+    console.error(e);
+    $("empty").innerHTML="<div><div class='orb'>!</div><strong>The signal was interrupted.</strong><div>"+esc(e.message)+"</div></div>";
+    if(bwScreen!=="error")bwError(e.message||"Analysis failed. Please try again.");
+  }finally{
+    if(epoch===analysisEpoch){$("decode").disabled=false;$("decode").textContent="✦ Decode"}
+  }
+};
 
-document.querySelectorAll(".chip").forEach(ch=>ch.onclick=async()=>{const key=ch.dataset.key;if(key==="veil")return openVeil();if(!Object.values(analysis).some(Boolean))return toast("Decode a message first.");if(!["surface","inside","next"].includes(key)){if(!premium)return openVeil();if(!deep[key]){const s=await session(),msg=$("message").value.trim();if(!s)return toast("Please enter BehindWords first.");if(!deepPromise){deepPromise=(async()=>{const r=await fetch(BACKEND_URL+"/deep-analyze",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+s.access_token},body:JSON.stringify({message:msg})});const d=await r.json();if(!r.ok)throw Error(d.message||d.error||"Deep Sight failed.");const parsed=parse(d.analysis,deepMap);if(!Object.keys(parsed).length)throw Error("Deep Sight returned an unreadable response. Please try again.");return parsed})().catch(e=>{deepPromise=null;throw e})}const oldText=ch.textContent;ch.disabled=true;ch.textContent="⏳ Opening…";try{deep=await deepPromise}catch(e){toast(e.message);return}finally{ch.disabled=false;ch.textContent=oldText}}if(!deep[key])return toast("That layer was not returned. Please try again.");if(cards.some(c=>c.key===key))return toast("That layer is already open.");cards.unshift({key,text:deep[key]});render();return}if(!analysis[key])return toast("That layer was not returned.");if(cards.some(c=>c.key===key))return toast("That layer is already open.");cards.unshift({key,text:analysis[key]});render()});
+
+document.querySelectorAll(".chip").forEach(ch=>ch.onclick=async()=>{
+  const key=ch.dataset.key;if(key==="veil")return openVeil();
+  if(!Object.values(analysis).some(Boolean))return toast("Decode a message first.");
+  if(!["surface","inside","next"].includes(key)){
+    if(!premium)return openVeil();
+    const epoch=analysisEpoch;
+    if(!deep[key]){
+      const oldText=ch.textContent;ch.disabled=true;ch.textContent="⏳ Opening…";
+      try{
+        const s=await session();if(!s)return toast("Please enter BehindWords first.");
+        if(epoch!==analysisEpoch||!premium)return;
+        await requestDeep(decodedMessage||$("message").value.trim(),s,epoch);
+      }catch(e){toast(e.message);return}
+      finally{ch.disabled=false;ch.textContent=oldText}
+    }
+    if(epoch!==analysisEpoch||!premium)return;
+    if(!deep[key])return toast("That layer was not returned. Please try again.");
+    if(cards.some(c=>c.key===key))return toast("That layer is already open.");
+    cards.unshift({key,text:deep[key]});render();return;
+  }
+  if(!analysis[key])return toast("That layer was not returned.");
+  if(cards.some(c=>c.key===key))return toast("That layer is already open.");
+  cards.unshift({key,text:analysis[key]});render();
+});
 
 function openVeil(){$("veilModal").classList.add("open");$("deepBtn").textContent=premium?"Enter Deep Sight":"Unlock Deep Sight";$("deepStatus").textContent=premium?"Deep Sight is active on this account.":"Deep Sight • ₹99 / month • secure Razorpay checkout."}
 $("closeVeil").onclick=()=>$("veilModal").classList.remove("open");$("veilModal").onclick=e=>{if(e.target===$("veilModal"))$("veilModal").classList.remove("open")};
 
 $("deepBtn").onclick=async()=>{if(premium){$("veilModal").classList.remove("open");return toast("Deep Sight is already active.")}const s=await session();if(!s){$("veilModal").classList.remove("open");$("authScreen").classList.remove("hidden");$("authScreen").scrollIntoView({behavior:"smooth"});setMode("login");return setStatus("Sign in or create an account to activate Deep Sight.","success")} $("deepBtn").disabled=true;$("deepStatus").textContent="Opening secure checkout…";try{const r=await fetch(BACKEND_URL+"/create-subscription",{method:"POST",headers:{Authorization:"Bearer "+s.access_token}}),d=await r.json();if(!r.ok)throw Error(d.message||d.error||"Payment setup is unavailable.");if(!window.Razorpay)throw Error("Secure checkout could not load.");const options={key:d.key_id,subscription_id:d.subscription_id,name:"BehindWords",description:"Deep Sight — ₹99/month",prefill:{email:s.user?.email||""},theme:{color:"#8b5cf6"},handler:async function(){for(let i=0;i<10;i++){if(await refreshSubscription())break;if(i<9)await new Promise(x=>setTimeout(x,1500))}if(premium){$("veilModal").classList.remove("open");toast("Deep Sight is now active ✦")}else{$("deepStatus").textContent="Payment received. Activation is still syncing — refresh in a moment."}}};const rz=new Razorpay(options);rz.on("payment.failed",()=>{$("deepStatus").textContent="Payment was not completed. Your account was not upgraded."});rz.open()}catch(e){$("deepStatus").textContent=e.message||"Payment could not be started."}finally{$("deepBtn").disabled=false}};
 $("copyIn").onclick=async()=>{try{await navigator.clipboard.writeText($("message").value);toast("Message copied.")}catch{toast("Copy was blocked by the browser.")}};
-$("clear").onclick=()=>{$("message").value="";analysis={surface:"",inside:"",next:""};deep={};cards=[];render();toast("The space is quiet again.")};
+$("clear").onclick=()=>{++analysisEpoch;++bwSelection;$("message").value="";analysis={surface:"",inside:"",next:""};deep={};deepPromise=null;decodedMessage="";cards=[];bwSelected="surface";$("decode").disabled=false;$("decode").textContent="✦ Decode";render();bwInitialEmpty();bwSetScreen("editor",false);toast("The space is quiet again.")};
+// Shared result data; the phone presents one layer at a time.
+const bwPhone=matchMedia("(max-width:600px)");
+const bwLayers=[
+  ["surface","◌","Surface Behaviour"],
+  ["inside","🧠","Inside Psychology"],
+  ["next","🪞","Next Move"],
+  ["hiddenReality","🌑","Hidden Reality"],
+  ["emotionalDynamics","🌿","Emotional Dynamics"],
+  ["responseArchitecture","🪞","Response Architecture"]
+];
+let bwSelected="surface",bwScreen="editor",bwSelection=0,bwSwipe=null;
+let decodedMessage="",analysisEpoch=0;
+const bwFreeKeys=bwLayers.slice(0,3).map(x=>x[0]);
+const bwHasAnalysis=()=>bwFreeKeys.some(key=>!!analysis[key]);
+const bwIsPaid=key=>!bwFreeKeys.includes(key);
+const bwAvailable=()=>premium?bwLayers:bwLayers.slice(0,3);
+function bwSetScreen(screen,scroll=true){
+  bwScreen=screen;
+  $("app").dataset.bwScreen=screen;
+  $("bwResume").classList.toggle("hidden",!bwHasAnalysis());
+  if(scroll&&bwPhone.matches&&!$("app").classList.contains("hidden"))window.scrollTo(0,0);
+}
+function bwInitialEmpty(){
+  $("empty").innerHTML='<div><div class="orb">✦</div><strong>Nothing revealed yet.</strong><div>Decode a message, then choose a layer.</div></div>';
+}
+function bwUsageSync(){
+  $("bwUsageText").textContent=$("usageText").textContent==="∞"?"Unlimited":$("usageText").textContent;
+  $("bwUsageFill").style.width=$("usageFill").style.width;
+}
+function bwAccessSync(){
+  $("bwDoorStatus").textContent=premium?"Your 3 advanced layers are active":"Explore 3 advanced layers · ₹99/month";
+  $("bwResultDeep").textContent=premium?"✦ Premium layers":"✦ Deep Sight";
+  bwUsageSync();
+  if(!premium&&bwIsPaid(bwSelected)){
+    ++bwSelection;bwSelected=bwFreeKeys.find(k=>analysis[k])||"surface";
+    if(bwScreen==="results"&&bwHasAnalysis())bwShowLayer(bwSelected,false);
+  }
+  if($("bwLayerDialog").open)bwBuildMenu();
+  bwUpdateNav();
+}
+function bwCloseMenu(){
+  if($("bwLayerDialog").open)$("bwLayerDialog").close();
+}
+function bwBuildMenu(){
+  for(const [group,items] of [["bwCoreOptions",bwLayers.slice(0,3)],["bwPaidOptions",bwLayers.slice(3)]]){
+    const parent=$(group);parent.replaceChildren();
+    for(const [key,symbol,label] of items){
+      const b=document.createElement("button");b.type="button";b.className="bw-layer-option";
+      b.setAttribute("aria-current",String(key===bwSelected));
+      const icon=document.createElement("span");icon.textContent=symbol;icon.setAttribute("aria-hidden","true");
+      const name=document.createElement("strong");name.textContent=label;
+      const status=document.createElement("small");status.textContent=bwIsPaid(key)&&!premium?"Locked":key===bwSelected?"Reading":"Open";
+      b.append(icon,name,status);
+      b.onclick=()=>{bwCloseMenu();if(bwIsPaid(key)&&!premium){openVeil();return}bwShowLayer(key)};
+      parent.appendChild(b);
+    }
+  }
+}
+function bwOpenMenu(){
+  if(!bwPhone.matches||!bwHasAnalysis())return;
+  bwBuildMenu();if(!$("bwLayerDialog").open)$("bwLayerDialog").showModal();
+}
+function bwUpdateNav(){
+  const list=bwAvailable(),index=Math.max(0,list.findIndex(x=>x[0]===bwSelected));
+  $("bwCount").textContent="Layer "+(index+1)+" of "+list.length;
+  $("bwPrev").disabled=index===0;
+  $("bwNext").disabled=index===list.length-1;
+  $("bwDots").replaceChildren(...list.map((_,i)=>{const dot=document.createElement("span");if(i===index)dot.className="current";return dot}));
+}
+function bwCardContent(text){
+  $("bwCardText").textContent=text;
+  $("bwCardText").classList.remove("hidden");
+  $("bwCardState").classList.add("hidden");
+  $("bwCopyResult").disabled=false;
+  if(bwPhone.matches&&text){
+    cards=cards.filter(c=>c.key!==bwSelected);
+    cards.unshift({key:bwSelected,text});render();
+  }
+}
+function bwCardStatus(message,retry=false){
+  $("bwCardText").classList.add("hidden");$("bwCardText").textContent="";
+  $("bwCardState").classList.remove("hidden");
+  $("bwCardStatus").textContent=message;
+  $("bwCardPulse").classList.toggle("hidden",retry);
+  $("bwCardRetry").classList.toggle("hidden",!retry);
+  $("bwCopyResult").disabled=true;
+}
+function requestDeep(message,authSession,epoch=analysisEpoch){
+  if(deepPromise)return deepPromise;
+  if(!authSession?.access_token)return Promise.reject(Error("Please sign in to open Deep Sight."));
+  let pending;
+  pending=(async()=>{
+    const r=await fetch(BACKEND_URL+"/deep-analyze",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+authSession.access_token},body:JSON.stringify({message})});
+    const d=await r.json();
+    if(!r.ok)throw Error(d.message||d.error||"Deep Sight failed.");
+    const parsed=parse(d.analysis,deepMap);
+    if(!Object.keys(parsed).length)throw Error("Deep Sight returned an unreadable response. Please try again.");
+    if(epoch===analysisEpoch&&deepPromise===pending)deep=parsed;
+    return parsed;
+  })().catch(e=>{if(deepPromise===pending)deepPromise=null;throw e});
+  deepPromise=pending;
+  return pending;
+}
+async function bwShowLayer(key,scroll=true){
+  if(!bwHasAnalysis())return;
+  if(bwIsPaid(key)&&!premium){openVeil();return}
+  const item=bwLayers.find(x=>x[0]===key);if(!item)return;
+  const seq=++bwSelection,epoch=analysisEpoch,paid=bwIsPaid(key);
+  bwSelected=key;
+  $("bwResultTitle").textContent=item[2];
+  $("bwResultLabel").textContent=paid?"Deep Sight · Premium":"Core layer";
+  bwSetScreen("results",scroll);bwUpdateNav();
+  if(scroll&&bwPhone.matches)$("bwResultTitle").focus({preventScroll:true});
+  if(!paid){
+    if(analysis[key])bwCardContent(analysis[key]);
+    else bwCardStatus("This layer was not returned. Choose another layer or decode the message again.",true);
+    return;
+  }
+  if(deep[key]){bwCardContent(deep[key]);return}
+  bwCardStatus("Opening this deeper layer…");
+  try{
+    const s=await session();
+    if(seq!==bwSelection||epoch!==analysisEpoch||!premium)return;
+    const data=await requestDeep(decodedMessage||$("message").value.trim(),s,epoch);
+    if(seq!==bwSelection||epoch!==analysisEpoch||!premium)return;
+    if(!data[key])throw Error("This layer was not returned. Please decode again.");
+    bwCardContent(data[key]);
+  }catch(e){if(seq===bwSelection&&epoch===analysisEpoch&&premium)bwCardStatus(e.message||"Deep Sight couldn’t open. Try again.",true)}
+}
+function bwNavigate(delta){
+  const list=bwAvailable(),i=list.findIndex(x=>x[0]===bwSelected),next=list[i+delta];
+  if(next)bwShowLayer(next[0]);
+}
+function bwError(message,limit=false){
+  $("bwErrorText").textContent=message;
+  $("bwErrorDeep").classList.toggle("hidden",!limit);
+  bwSetScreen("error");
+}
+function bwPremiumDoor(){
+  if(premium&&bwHasAnalysis()){bwShowLayer(bwSelected);bwOpenMenu()}
+  else openVeil();
+}
+$("bwBack").onclick=()=>{++bwSelection;bwSetScreen("editor")};
+$("bwResume").onclick=()=>bwShowLayer(bwSelected);
+$("bwErrorEdit").onclick=()=>bwSetScreen("editor");
+$("bwErrorDeep").onclick=openVeil;
+$("bwDoor").onclick=bwPremiumDoor;
+$("bwResultDeep").onclick=bwPremiumDoor;
+$("bwLayerMenu").onclick=bwOpenMenu;
+$("bwCloseMenu").onclick=bwCloseMenu;
+$("bwLayerDialog").addEventListener("click",e=>{if(e.target===$("bwLayerDialog")){const r=e.target.getBoundingClientRect();if(e.clientY<r.top||e.clientX<r.left||e.clientX>r.right)bwCloseMenu()}});
+$("bwPrev").onclick=()=>bwNavigate(-1);$("bwNext").onclick=()=>bwNavigate(1);
+$("bwCardRetry").onclick=()=>{if(bwIsPaid(bwSelected))bwShowLayer(bwSelected);else bwSetScreen("editor")};
+$("bwGuestBack").onclick=()=>{$("authScreen").classList.add("hidden");window.scrollTo(0,0)};
+$("bwCopyResult").onclick=async()=>{try{await navigator.clipboard.writeText($("bwCardText").textContent);toast("Layer copied.")}catch{toast("Copy was blocked by the browser.")}};
+$("bwCard").addEventListener("pointerdown",e=>{if(e.pointerType==="touch"&&e.isPrimary)bwSwipe={x:e.clientX,y:e.clientY}});
+$("bwCard").addEventListener("pointercancel",()=>bwSwipe=null);
+$("bwCard").addEventListener("pointerup",e=>{if(!bwSwipe)return;const dx=e.clientX-bwSwipe.x,dy=e.clientY-bwSwipe.y;bwSwipe=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)bwNavigate(dx<0?1:-1)});
+bwPhone.addEventListener("change",e=>{
+  bwCloseMenu();
+  if(!e.matches)return;
+  if($("decode").disabled){bwSetScreen("loading",false);return}
+  if(bwHasAnalysis()){
+    const key=cards[0]?.key;
+    if(key&&bwLayers.some(x=>x[0]===key)&&(!bwIsPaid(key)||premium))bwSelected=key;
+    if(bwScreen==="results")bwShowLayer(bwSelected,false);
+    else bwSetScreen(bwScreen,false);
+  }else if(bwScreen!=="error")bwSetScreen("editor",false);
+});
+new MutationObserver(bwUsageSync).observe($("usageText"),{childList:true,characterData:true,subtree:true});
+new MutationObserver(bwUsageSync).observe($("usageFill"),{attributes:true,attributeFilter:["style"]});
+bwUsageSync();bwUpdateNav();
+
 </script>
 </body>
 </html>
