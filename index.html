@@ -616,7 +616,7 @@ function bwAccessSync(){
   $("bwDoorStatus").textContent=premium?"Your 3 advanced layers are active":"Explore 3 advanced layers · ₹99/month";
   bwUsageSync();bwRefreshTiles();bwUpdateNav();
   if(changed&&bwSelected&&bwIsPaid(bwSelected)&&bwHasAnalysis()){
-    bwShowLayer(bwSelected,false);
+    if(bwScreen==="results")bwShowLayer(bwSelected,false);else if(!premium)bwCardLocked();
   }
 }
 function bwBuildTiles(){
