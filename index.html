@@ -326,7 +326,9 @@
 }
 @media(prefers-reduced-motion:reduce){.bw-pulse,.bw-progress::before{animation:none!important}}
 </style>
-</head>
+<style>
+.bw-reveal{display:grid;gap:16px;white-space:normal;text-align:left;color:inherit}.bw-reveal-head,.bw-reveal-controls{display:flex;align-items:center;justify-content:space-between;gap:10px}.bw-reveal-head{font-size:11px;letter-spacing:.08em;color:#bca0df}.bw-reveal-track{display:flex;gap:5px}.bw-reveal-track span{height:3px;flex:1;border-radius:8px;background:#8870a344}.bw-reveal-track span.seen{background:#b58aef}.bw-reveal-page{min-height:140px;display:flex;flex-direction:column;justify-content:center;gap:12px;animation:bwRevealIn .3s ease both}.bw-reveal-page small{color:#bca0df;font-size:13px}.bw-reveal-page p{font-size:clamp(17px,2.4vw,21px);line-height:1.5;margin:0;overflow-wrap:anywhere}.bw-reveal-controls button{min-height:44px;border:1px solid #9671bf66;border-radius:12px;background:#7850a8;color:white;padding:9px 14px;cursor:pointer;font:inherit}.bw-reveal-controls button:last-child{flex:1}.bw-reveal-controls button:disabled{opacity:.35;cursor:default}.bw-wait{position:relative;width:146px;height:146px;display:grid;place-items:center;margin:10px auto 24px;isolation:isolate}.bw-wait img{width:65px;height:65px;object-fit:contain;filter:drop-shadow(0 0 18px #b681ff);animation:bwBreathe 3s ease-in-out infinite}.bw-wait:before,.bw-wait:after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid #a974f344;box-shadow:0 0 30px #a974f322,inset 0 0 20px #a974f322}.bw-wait:before{border-top-color:#d8b5ff;border-bottom-color:#b78cff;animation:bwOrbit 3s linear infinite}.bw-wait:after{inset:14px;border-left-color:#d8b5ff;animation:bwOrbit 5s linear infinite reverse}.bw-wait i{position:absolute;inset:5px;border-radius:50%;animation:bwOrbit 4s linear infinite}.bw-wait i:before,.bw-wait i:after{content:"";position:absolute;width:6px;height:6px;border-radius:50%;background:#e2c6ff;box-shadow:0 0 12px 3px #b47cff;top:10px;left:25px}.bw-wait i:after{top:auto;left:auto;bottom:10px;right:25px;width:4px;height:4px}.bw-wait-label{color:#bca0df;font-size:12px;letter-spacing:.12em}.bw-wait-bar{height:3px;width:120px;margin:18px auto;background:#9970c833;border-radius:8px;overflow:hidden}.bw-wait-bar:after{content:"";display:block;width:45%;height:100%;background:#c69aff;animation:bwScan 1.8s ease-in-out infinite alternate}@keyframes bwOrbit{to{transform:rotate(360deg)}}@keyframes bwBreathe{50%{transform:scale(1.12);opacity:.75}}@keyframes bwScan{to{transform:translateX(125%)}}@keyframes bwRevealIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){.bw-wait img,.bw-wait:before,.bw-wait:after,.bw-wait i,.bw-wait-bar:after,.bw-reveal-page{animation:none!important}}
+</style></head>
 <body>
 <section id="authScreen" class="auth hidden">
 <div class="auth-box">
@@ -385,10 +387,10 @@
 </section>
 </div>
 <section id="bwLoading" class="bw-mobile bw-loading" role="status" aria-live="polite">
-  <div class="bw-pulse"><img src="sylven_eye3.png" alt=""></div>
+  <div class="bw-wait" aria-hidden="true"><i></i><img src="sylven_eye3.png" alt=""></div>
   <h2>Looking beneath the words.</h2>
   <p>Observing the wording, context and psychological cues.</p>
-  <div class="bw-progress" aria-hidden="true"></div>
+  <div class="bw-wait-bar" aria-hidden="true"></div>
 </section>
 <section id="bwError" class="bw-mobile bw-error" aria-live="polite">
   <div class="bw-pulse"><img src="sylven_eye3.png" alt=""></div>
@@ -483,7 +485,25 @@ const freeMap={"SURFACE BEHAVIOUR":"surface","SURFACE":"surface","INSIDE PSYCHOL
 const layerBoundaries=new Set(["SURFACE BEHAVIOUR","SURFACE","INSIDE PSYCHOLOGY","EMOTIONAL DYNAMICS","HIDDEN REALITY","NEXT MOVE","RESPONSE ARCHITECTURE","DEEPER LAYER","THE INTERESTING PART","PATTERN LENS","UNSAID TENSION","DEEP SIGHT"]);
 const deepMap={"HIDDEN REALITY":"hiddenReality","NEXT MOVE":"next","PATTERN LENS":"patternLens","UNSAID TENSION":"unsaidTension","RESPONSE ARCHITECTURE":"responseArchitecture","DEEP SIGHT":"deepSight"};
 
-function render(){const stack=$("stack");stack.querySelectorAll(".stack-card").forEach(x=>x.remove());if(!cards.length){$("empty").classList.remove("hidden");$("count").textContent="";return}$("empty").classList.add("hidden");cards.forEach((c,i)=>{const d=document.createElement("article");d.className="stack-card "+(i===0?"active":"");d.style.setProperty("--y",(Math.min(i,3)*10)+"px");d.style.setProperty("--s",(1-Math.min(i,3)*.025));d.style.setProperty("--o",(1-Math.min(i,3)*.17));const h=headings[c.key]||["✦",c.key.toUpperCase()];d.innerHTML='<div class="kicker">'+h[0]+" "+h[1]+'</div><div class="card-title">'+esc(h[1])+'</div><div class="card-body">'+esc(c.text)+'</div><div class="card-foot"><span>BehindWords • Sylven</span><span>'+(i===0?"active layer":"behind")+"</span></div>";d.onpointerdown=e=>{if(i!==0||cards.length<2)return;dragging=true;dragX=e.clientX;d.setPointerCapture?.(e.pointerId)};d.onpointerup=e=>{if(!dragging)return;const dx=e.clientX-dragX;dragging=false;if(Math.abs(dx)>45)move(dx<0?"next":"prev")};stack.appendChild(d)});$("count").textContent=(cards.indexOf(cards[0])+1)+" / "+cards.length}
+function bwRevelations(text){
+ const raw=String(text||"").trim(), lines=raw.split(/\n/), items=[];let item=null;
+ for(const line of lines){const m=line.match(/^\s*\[REVEAL\]\s*(.+?)\s*$/i);if(m){if(item&&item.body.trim())items.push(item);item={title:m[1],body:""};}else if(item)item.body+=(item.body?"\n":"")+line;}
+ if(item&&item.body.trim())items.push(item);
+ if(items.length)return items.map(x=>({title:x.title,body:x.body.trim()}));
+ const parts=raw.split(/\n\s*\n/).filter(x=>x.trim());return (parts.length?parts:[raw]).map((body,i)=>({title:"Discovery "+(i+1),body:body.trim()}));
+}
+function bwMountRevelations(host,text){
+ const items=bwRevelations(text);let index=0;host.replaceChildren();
+ const root=document.createElement("div");root.className="bw-reveal";host.append(root);
+ const draw=()=>{root.replaceChildren();const head=document.createElement("div");head.className="bw-reveal-head";head.textContent="✦ REVELATIONS";const count=document.createElement("span");count.textContent=(index+1)+" / "+items.length;head.append(count);
+ const track=document.createElement("div");track.className="bw-reveal-track";track.setAttribute("aria-hidden","true");items.forEach((_,i)=>{const seg=document.createElement("span");if(i<=index)seg.className="seen";track.append(seg)});
+ const page=document.createElement("div");page.className="bw-reveal-page";page.setAttribute("aria-live","polite");const title=document.createElement("small"),body=document.createElement("p");title.textContent=items[index].title;body.textContent=items[index].body;page.append(title,body);
+ const controls=document.createElement("div");controls.className="bw-reveal-controls";const prev=document.createElement("button"),next=document.createElement("button");prev.type=next.type="button";prev.textContent="←";prev.setAttribute("aria-label","Previous discovery");prev.disabled=index===0;next.textContent=index===items.length-1?"Read again ↻":"Reveal next →";prev.onclick=()=>{if(index>0){index--;draw();root.querySelector("button:not(:disabled)")?.focus({preventScroll:true})}};next.onclick=()=>{index=(index+1)%items.length;draw();root.querySelector("button:last-child")?.focus({preventScroll:true})};controls.append(prev,next);root.append(head,track,page,controls);};
+ root.addEventListener("pointerdown",e=>e.stopPropagation());root.addEventListener("pointerup",e=>e.stopPropagation());draw();
+}
+function bwWaitMarkup(){return '<div class="bw-wait" aria-hidden="true"><i></i><img src="sylven_eye3.png" alt=""></div>';}
+
+function render(){const stack=$("stack");stack.querySelectorAll(".stack-card").forEach(x=>x.remove());if(!cards.length){$("empty").classList.remove("hidden");$("count").textContent="";return}$("empty").classList.add("hidden");cards.forEach((c,i)=>{const d=document.createElement("article");d.className="stack-card "+(i===0?"active":"");d.style.setProperty("--y",(Math.min(i,3)*10)+"px");d.style.setProperty("--s",(1-Math.min(i,3)*.025));d.style.setProperty("--o",(1-Math.min(i,3)*.17));const h=headings[c.key]||["✦",c.key.toUpperCase()];d.innerHTML='<div class="kicker">'+h[0]+" "+h[1]+'</div><div class="card-title">'+esc(h[1])+'</div><div class="card-body">'+esc(c.text)+'</div><div class="card-foot"><span>BehindWords • Sylven</span><span>'+(i===0?"active layer":"behind")+"</span></div>";bwMountRevelations(d.querySelector(".card-body"),c.text);d.onpointerdown=e=>{if(i!==0||cards.length<2)return;dragging=true;dragX=e.clientX;d.setPointerCapture?.(e.pointerId)};d.onpointerup=e=>{if(!dragging)return;const dx=e.clientX-dragX;dragging=false;if(Math.abs(dx)>45)move(dx<0?"next":"prev")};stack.appendChild(d)});$("count").textContent=(cards.indexOf(cards[0])+1)+" / "+cards.length}
 function move(dir){if(cards.length<2)return;if(dir==="next")cards.push(cards.shift());else cards.unshift(cards.pop());render()}
 $("prev").onclick=()=>move("prev");$("next").onclick=()=>move("next");
 $("stack").addEventListener("wheel",e=>{if(cards.length<2)return;e.preventDefault();move(e.deltaY>0?"next":"prev")},{passive:false});
@@ -497,7 +517,7 @@ $("decode").onclick=async()=>{
   cards=[];analysis={surface:"",inside:"",emotionalDynamics:""};deep={};deepPromise=null;decodedMessage="";bwSelected=null;bwExpanded=false;
   render();bwSetScreen("loading",bwPhone.matches);
   $("empty").classList.remove("hidden");
-  $("empty").innerHTML="<div><div class='orb'>◌</div><strong>Following the signal…</strong><div>Observing wording, context and psychological cues.</div></div>";
+  $("empty").innerHTML="<div>"+bwWaitMarkup()+"<strong>Looking beneath the words.</strong><div>Observing wording, context and psychological cues.</div><div class='bw-wait-bar' aria-hidden='true'></div></div>";
   try{
     const s=await session();
     const r=await fetch(BACKEND_URL+"/analyze",{method:"POST",headers:await apiHeaders(true),body:JSON.stringify({message:msg})}),d=await r.json();
@@ -595,7 +615,7 @@ function bwAccessSync(){
   bwLastPremium=premium;
   $("bwDoorStatus").textContent=premium?"Your 3 advanced layers are active":"Explore 3 advanced layers · ₹99/month";
   bwUsageSync();bwRefreshTiles();bwUpdateNav();
-  if(changed&&bwScreen==="results"&&bwSelected&&bwIsPaid(bwSelected)&&bwHasAnalysis()){
+  if(changed&&bwSelected&&bwIsPaid(bwSelected)&&bwHasAnalysis()){
     bwShowLayer(bwSelected,false);
   }
 }
@@ -654,7 +674,7 @@ function bwSelectPanel(key,scroll=true){
 }
 function bwCardContent(text){
   $("bwLockedCard").classList.add("hidden");
-  $("bwCardText").textContent=text;
+  bwMountRevelations($("bwCardText"),text);
   $("bwCardText").classList.remove("hidden");
   $("bwCardState").classList.add("hidden");
   $("bwResultActions").classList.remove("hidden");
@@ -742,7 +762,7 @@ $("bwNavMenu").onclick=()=>{if(bwIsPaid(bwSelected)){bwExpanded=true;bwRefreshTi
 $("bwPrev").onclick=()=>bwNavigate(-1);$("bwNext").onclick=()=>bwNavigate(1);
 $("bwCardRetry").onclick=()=>{if(bwIsPaid(bwSelected))bwShowLayer(bwSelected);else bwSetScreen("editor")};
 $("bwGuestBack").onclick=()=>{$("authScreen").classList.add("hidden");window.scrollTo(0,0)};
-$("bwCopyResult").onclick=async()=>{if($("bwCopyResult").disabled)return;try{await navigator.clipboard.writeText($("bwCardText").textContent);toast("Layer copied.")}catch{toast("Copy was blocked by the browser.")}};
+$("bwCopyResult").onclick=async()=>{if($("bwCopyResult").disabled)return;try{await navigator.clipboard.writeText(bwRevelations((bwIsPaid(bwSelected)?deep:analysis)[bwSelected]).map(x=>x.title+"\n"+x.body).join("\n\n"));toast("Layer copied.")}catch{toast("Copy was blocked by the browser.")}};
 $("bwCard").addEventListener("pointerdown",e=>{if(e.pointerType==="touch"&&e.isPrimary)bwSwipe={x:e.clientX,y:e.clientY}});
 $("bwCard").addEventListener("pointercancel",()=>bwSwipe=null);
 $("bwCard").addEventListener("pointerup",e=>{if(!bwSwipe)return;const dx=e.clientX-bwSwipe.x,dy=e.clientY-bwSwipe.y;bwSwipe=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)bwNavigate(dx<0?1:-1)});
