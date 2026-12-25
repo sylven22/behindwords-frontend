@@ -328,7 +328,7 @@
 </style>
 <style>
 .bw-reveal{display:grid;gap:16px;white-space:normal;text-align:left;color:inherit}.bw-reveal-head,.bw-reveal-controls{display:flex;align-items:center;justify-content:space-between;gap:10px}.bw-reveal-head{font-size:11px;letter-spacing:.08em;color:#bca0df}.bw-reveal-track{display:flex;gap:5px}.bw-reveal-track span{height:3px;flex:1;border-radius:8px;background:#8870a344}.bw-reveal-track span.seen{background:#b58aef}.bw-reveal-page{min-height:140px;display:flex;flex-direction:column;justify-content:center;gap:12px;animation:bwRevealIn .3s ease both}.bw-reveal-page small{color:#bca0df;font-size:13px}.bw-reveal-page p{font-size:clamp(17px,2.4vw,21px);line-height:1.5;margin:0;overflow-wrap:anywhere}.bw-reveal-controls button{min-height:44px;border:1px solid #9671bf66;border-radius:12px;background:#7850a8;color:white;padding:9px 14px;cursor:pointer;font:inherit}.bw-reveal-controls button:last-child{flex:1}.bw-reveal-controls button:disabled{opacity:.35;cursor:default}.bw-wait{position:relative;width:146px;height:146px;display:grid;place-items:center;margin:10px auto 24px;isolation:isolate}.bw-wait img{width:65px;height:65px;object-fit:contain;filter:drop-shadow(0 0 18px #b681ff);animation:bwBreathe 3s ease-in-out infinite}.bw-wait:before,.bw-wait:after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid #a974f344;box-shadow:0 0 30px #a974f322,inset 0 0 20px #a974f322}.bw-wait:before{border-top-color:#d8b5ff;border-bottom-color:#b78cff;animation:bwOrbit 3s linear infinite}.bw-wait:after{inset:14px;border-left-color:#d8b5ff;animation:bwOrbit 5s linear infinite reverse}.bw-wait i{position:absolute;inset:5px;border-radius:50%;animation:bwOrbit 4s linear infinite}.bw-wait i:before,.bw-wait i:after{content:"";position:absolute;width:6px;height:6px;border-radius:50%;background:#e2c6ff;box-shadow:0 0 12px 3px #b47cff;top:10px;left:25px}.bw-wait i:after{top:auto;left:auto;bottom:10px;right:25px;width:4px;height:4px}.bw-wait-label{color:#bca0df;font-size:12px;letter-spacing:.12em}.bw-wait-bar{height:3px;width:120px;margin:18px auto;background:#9970c833;border-radius:8px;overflow:hidden}.bw-wait-bar:after{content:"";display:block;width:45%;height:100%;background:#c69aff;animation:bwScan 1.8s ease-in-out infinite alternate}@keyframes bwOrbit{to{transform:rotate(360deg)}}@keyframes bwBreathe{50%{transform:scale(1.12);opacity:.75}}@keyframes bwScan{to{transform:translateX(125%)}}@keyframes bwRevealIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){.bw-wait img,.bw-wait:before,.bw-wait:after,.bw-wait i,.bw-wait-bar:after,.bw-reveal-page{animation:none!important}}
-</style></head>
+</style><style>.bw-wait-phrases{display:grid!important;place-items:center;min-height:48px;width:100%;margin:0 auto;color:#bca0df;font-size:13px}.bw-wait-phrases span{grid-area:1/1;opacity:0;animation:bwPhrase 9s ease-in-out infinite}.bw-wait-phrases span:nth-child(2){animation-delay:3s}.bw-wait-phrases span:nth-child(3){animation-delay:6s}@keyframes bwPhrase{0%,33.33%,100%{opacity:0;transform:translateY(3px)}7%,26%{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){.bw-wait-phrases span{animation:none!important;display:none}.bw-wait-phrases span:first-child{display:block;opacity:1}}</style></head>
 <body>
 <section id="authScreen" class="auth hidden">
 <div class="auth-box">
@@ -389,8 +389,8 @@
 <section id="bwLoading" class="bw-mobile bw-loading" role="status" aria-live="polite">
   <div class="bw-wait" aria-hidden="true"><i></i><img src="sylven_eye3.png" alt=""></div>
   <h2>Looking beneath the words.</h2>
-  <p>Observing the wording, context and psychological cues.</p>
-  <div class="bw-wait-bar" aria-hidden="true"></div>
+  <p class="bw-wait-phrases" aria-hidden="true"><span>Exploring emotional nuances…</span><span>Observing the language…</span><span>Unfolding possible meanings…</span></p>
+  
 </section>
 <section id="bwError" class="bw-mobile bw-error" aria-live="polite">
   <div class="bw-pulse"><img src="sylven_eye3.png" alt=""></div>
@@ -517,7 +517,7 @@ $("decode").onclick=async()=>{
   cards=[];analysis={surface:"",inside:"",emotionalDynamics:""};deep={};deepPromise=null;decodedMessage="";bwSelected=null;bwExpanded=false;
   render();bwSetScreen("loading",bwPhone.matches);
   $("empty").classList.remove("hidden");
-  $("empty").innerHTML="<div>"+bwWaitMarkup()+"<strong>Looking beneath the words.</strong><div>Observing wording, context and psychological cues.</div><div class='bw-wait-bar' aria-hidden='true'></div></div>";
+  $("empty").innerHTML="<div>"+bwWaitMarkup()+"<strong>Looking beneath the words.</strong><div class='bw-wait-phrases' aria-hidden='true'><span>Exploring emotional nuances…</span><span>Observing the language…</span><span>Unfolding possible meanings…</span></div></div>";
   try{
     const s=await session();
     const r=await fetch(BACKEND_URL+"/analyze",{method:"POST",headers:await apiHeaders(true),body:JSON.stringify({message:msg})}),d=await r.json();
